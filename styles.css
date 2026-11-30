@@ -1514,6 +1514,219 @@ button {
 
 
 /* ==========================================================================
+   DEWAN KOMISARIS & FOUNDER SECTION (#owners)
+   ========================================================================== */
+.owners-section {
+  position: relative;
+  background: var(--bg-page);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.owners-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2xl);
+  max-width: 980px;
+  margin: 0 auto var(--space-2xl);
+}
+
+.owner-card {
+  background: var(--bg-surface-elevated);
+  border: 1px solid rgba(236, 72, 153, 0.25);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease;
+}
+
+.owner-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(236, 72, 153, 0.75);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 25px rgba(236, 72, 153, 0.25);
+}
+
+.owner-photo-wrap {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  background: #0f0f14;
+  overflow: hidden;
+}
+
+.owner-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  display: block;
+}
+
+.owner-card:hover .owner-photo {
+  transform: scale(1.04);
+}
+
+.owner-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 40%, rgba(15, 15, 20, 0.92) 100%);
+  pointer-events: none;
+}
+
+.owner-rank-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(15, 15, 20, 0.88);
+  border: 1px solid rgba(236, 72, 153, 0.6);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+  z-index: 2;
+}
+
+.owner-details {
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  flex: 1;
+}
+
+.owner-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.owner-name {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.owner-role {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ec4899;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.owner-quote {
+  margin: 0;
+  padding: 10px 14px;
+  background: rgba(236, 72, 153, 0.1);
+  border-left: 3px solid #ec4899;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+.owner-bio {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.owner-specialties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: var(--space-xs);
+}
+
+.owner-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+}
+
+/* Owner Collective Banner */
+.owner-banner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-2xl);
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.12) 0%, var(--bg-surface-elevated) 100%);
+  border: 1px solid rgba(236, 72, 153, 0.35);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+}
+
+.owner-banner-text h4 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.owner-banner-text p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.owner-banner-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .owners-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .owner-photo-wrap {
+    height: 330px;
+  }
+
+  .owner-details {
+    padding: var(--space-lg);
+  }
+
+  .owner-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--space-xl) var(--space-lg);
+    gap: var(--space-lg);
+  }
+
+  .owner-banner-btn {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
    FOOTER
    ========================================================================== */
 .site-footer {

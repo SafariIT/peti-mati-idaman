@@ -805,12 +805,25 @@ document.addEventListener("DOMContentLoaded", () => {
   if (heroMusicBtn) heroMusicBtn.addEventListener("click", toggleDiskoTanahMusic);
 
   if (diskoMinimizeBtn) {
-    diskoMinimizeBtn.addEventListener("click", () => {
+    diskoMinimizeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
       if (diskoPlayerWidget) {
         diskoPlayerWidget.classList.toggle("is-minimized");
         const isMin = diskoPlayerWidget.classList.contains("is-minimized");
         diskoMinimizeBtn.innerHTML = isMin ? "&#43;" : "&minus;";
         diskoMinimizeBtn.setAttribute("aria-label", isMin ? "Perbesar pemutar musik" : "Perkecil pemutar musik");
+      }
+    });
+  }
+
+  if (diskoPlayerWidget) {
+    diskoPlayerWidget.addEventListener("click", (e) => {
+      if (diskoPlayerWidget.classList.contains("is-minimized")) {
+        diskoPlayerWidget.classList.remove("is-minimized");
+        if (diskoMinimizeBtn) {
+          diskoMinimizeBtn.innerHTML = "&minus;";
+          diskoMinimizeBtn.setAttribute("aria-label", "Perkecil pemutar musik");
+        }
       }
     });
   }

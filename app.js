@@ -13,89 +13,89 @@ const CASKET_INVENTORY = [
     title: "Paket Barbie Edisi St. Peter",
     category: "camp",
     categoryLabel: "Glamour & Centil",
-    tagline: "Ayo Barbie, kita party di alam baka selamanya!",
+    tagline: "Ayo Barbie, torang party di alam baka selamanya!",
     image: "cof/Picture/Limited%20edtion.jpeg",
     price: "15.000 / bln",
     rawPrice: 540000,
-    shortDesc: "Paket terbatas resmi St. Peter Funeral Services. Rangka peti bertabur 8.500 kristal pink berkilau, logo Barbie resmi, karangan bunga boneka, guci abu mawar keramik, dan gaun malam putri duyung.",
+    shortDesc: "Paket terbatas resmi St. Peter Funeral Services Manado. Rangka peti bertabur 8.500 kristal pink bling-bling, logo Barbie resmi, karangan bunga boneka, guci abu mawar keramik, deng gaun malam putri duyung.",
     dimensions: "210cm x 75cm x 65cm",
     lining: "Sutra Pink Berlian Jahitan Timbul",
-    aerodynamics: "Indeks Kilau Kristal: 9.8 (Bikin silau penggali kubur)",
-    perks: "Pajangan boneka Barbie bergaun, lilin mawar kembar, garansi kilau abadi"
+    aerodynamics: "Indeks Kilau Kristal: 9.8 (Biking silau tukang gali kubur)",
+    perks: "Pajangan boneka Barbie bargaun, lilin mawar kembar, garansi glowing abadi"
   },
   {
     id: "jet",
     title: "Peti Pesawat Jet KLM Langit Ketujuh",
     category: "aviation",
     categoryLabel: "Pesawat & Kecepatan",
-    tagline: "Penerbangan kelas bisnis langsung ke surga tanpa transit.",
+    tagline: "Penerbangan kelas bisnis langsung ka surga nda pake transit.",
     image: "cof/Picture/WhatsApp%20Image%202026-11-27%20at%2016.21.18.jpeg",
     price: "20.000 / bln",
     rawPrice: 720000,
-    shortDesc: "Peti berbentuk badan pesawat trijet bermesin ganda berbalut warna biru khas maskapai KLM, sayap aerodinamis, roda pendaratan, dan kabin penumpang berlapis sutra pink empuk.",
+    shortDesc: "Peti rupa badan pesawat jet trijet warna biru KLM, sayap aerodinamis, roda pendaratan, deng kabin penumpang lapis sutra empuk. Nda usah taku bagasi lebe kilo.",
     dimensions: "285cm x 160cm (bentang sayap) x 80cm",
     lining: "Sutra Kerut Mewah Kelas Satu",
-    aerodynamics: "Kecepatan jelajah Mach 0.85 menuju pintu surga",
-    perks: "Bebas biaya bagasi dosa, dijamin dapat kursi dekat jendela"
+    aerodynamics: "Kecepatan jelajah Mach 0.85 langsung tembus pintu surga",
+    perks: "Bebas biaya bagasi dosa, pasti dapa tampa dudu dakat jendela"
   },
   {
     id: "fish",
-    title: "Peti Ikan Mas Gurame Abadi",
+    title: "Peti Ikang Goropa Mas Abadi",
     category: "fauna",
     categoryLabel: "Fauna & Akuatik",
-    tagline: "Tidur bersama ikan dalam karya seni pahat Ghana paling ikonik.",
+    tagline: "Tidor nyenyak dalang karya seni pahat pesisir Ghana paling unik.",
     image: "cof/Picture/WhatsApp%20Image%202026-11-27%20at%2016.22.14.jpeg",
     price: "10.500 / bln",
     rawPrice: 380000,
-    shortDesc: "Peti kayu ukir bentuk ikan mas gurame kuning khas Ghana dengan pintu bukaan sirip punggung atas, interior beludru satin merah darah, dan tatakan kayu pajangan.",
+    shortDesc: "Peti kayu ukir ikang goropa mas kuning khas pesisir Ghana deng bukaan sirip balakang, interior beludru satin merah darah, deng tatakan kayu pajangan.",
     dimensions: "240cm x 70cm x 85cm",
     lining: "Satin Merah Darah Kerajaan",
-    aerodynamics: "Kedap air hidrodinamis (Dijamin bikin bingung ahli biologi laut)",
-    perks: "Pintu engsel sirip atas, lapisan pernis kayu tahan cuaca"
+    aerodynamics: "Kedap aek hidrodinamis (Dijamin biking bingung penyelam Bunaken)",
+    perks: "Pintu engsel sirip atas, lapisan cat pernis tahan ujang deng panas"
   },
   {
     id: "goth",
     title: "Ransel Peti Taktis Sekte 666",
     category: "subversive",
     categoryLabel: "Liar & Nyeleneh",
-    tagline: "Khusus untuk anak emo penguasa kegelapan yang naik KRL.",
+    tagline: "Khusus for anak emo penguasa malam yang suka nae mikro.",
     image: "cof/Picture/WhatsApp%20Image%202026-11-27%20at%2016.22.46.jpeg",
     price: "5.200 / bln",
     rawPrice: 190000,
-    shortDesc: "Peti ransel punggung taktis berbahan kulit sintetis hitam pekat, jahitan benang merah kontras, medali bintang pentagram timbul, dan nomor keramat 666.",
-    dimensions: "60cm x 35cm x 22cm (Bisa digendong harian)",
-    lining: "Bantalan Beludru Ergonomis dengan Slot Laptop Ganda",
-    aerodynamics: "Profil ramping pas buat desak-desakan di gerbong kereta",
-    perks: "Ritsleting industri krom tebal, desain bikin bingung satpam X-Ray"
+    shortDesc: "Peti ransel taktis bahan kulit sintetis hitam pekat, jahitan banang merah kontras, medali bintang pentagram timbul, deng nomor keramat 666.",
+    dimensions: "60cm x 35cm x 22cm (Bole dipake harian)",
+    lining: "Bantalan Beludru Ergonomis deng Slot Laptop Ganda",
+    aerodynamics: "Desain ramping pas for ba'desak di mikro Paal Dua",
+    perks: "Ritsleting industri krom tebal, biking bingung satpam X-Ray bandara Sam Ratulangi"
   },
   {
     id: "lizard",
     title: "Peti Kadal Purba Leher Rumbai",
     category: "fauna",
     categoryLabel: "Fauna & Akuatik",
-    tagline: "Bikin jantungan malaikat maut dengan leher rumbai mengembang 2,7 meter.",
+    tagline: "Biking kaget malaikat maut deng leher rumbai mangembang 2,7 meter.",
     image: "cof/Picture/WhatsApp%20Image%202026-11-27%20at%2016.24.21.jpeg",
     price: "18.000 / bln",
     rawPrice: 650000,
-    shortDesc: "Ukiran reptil prasejarah sepanjang 2,7 meter dengan mulut menganga, sisik bertekstur alami, tirai sutra emas matahari, dan baskom rebahan busa merah empuk.",
+    shortDesc: "Ukiran reptil prasejarah 2,7 meter deng mulu manganga, sisik tekstur alami, tirai sutra amos kuning, deng bantalan busa merah empuk.",
     dimensions: "270cm x 110cm x 90cm",
     lining: "Sutra Emas Matahari & Bantalan Beludru Merah",
-    aerodynamics: "Leher rumbai pertahanan intimidasi akhirat",
-    perks: "Kaki cakar penopang kokoh, dijamin bikin kaget penggali kubur"
+    aerodynamics: "Leher rumbai pertahanan intimidasi alam baka",
+    perks: "Kaki cakar panyangga kokoh, biking tataria tukang gali kubur"
   },
   {
     id: "leopard",
     title: "Peti Macan Tutul Lampu Neon Dugem",
     category: "camp",
     categoryLabel: "Glamour & Centil",
-    tagline: "Bukan istirahat tenang, ini waktunya istirahat party bergengsi.",
+    tagline: "Bukan istirahat tenang, ini waktunya disko tanah dugem bergengsi.",
     image: "cof/Picture/WhatsApp%20Image%202026-11-27%20at%2016.24.30.jpeg",
     price: "13.600 / bln",
     rawPrice: 490000,
-    shortDesc: "Peti dibalut bulu macan tutul / cheetah berkelas, dilengkapi lampu neon kolong bawah 360 derajat dan pegangan batang akrilik kristal bening ala bos kasino.",
+    shortDesc: "Peti balut bulu macan tutul/cheetah berkelas, ada lampu neon kolong 360 derajat deng pegangan batang akrilik kristal bening ala bos kasino.",
     dimensions: "215cm x 75cm x 60cm",
     lining: "Mikrofiber Quilted Warna Sampanye Lembut",
-    aerodynamics: "Lampu neon kolong 12V menyala terang di dalam liang",
+    aerodynamics: "Lampu neon kolong 12V manyala tarang di dalang lubang kubur",
     perks: "Pegangan akrilik kristal mewah, bulu halus gampang dilap"
   },
   {
@@ -103,45 +103,45 @@ const CASKET_INVENTORY = [
     title: "Peti Botol Kaca Coca-Cola Jadul",
     category: "subversive",
     categoryLabel: "Liar & Nyeleneh",
-    tagline: "Buka kesegaran abadi. 0 kalori, dingin segar selamanya.",
+    tagline: "Buka kasegaran abadi. Dingin segar deng nikmat selamanya.",
     image: "cof/Picture/WhatsApp%20Image%202026-11-27%20at%2016.26.43.jpeg",
     price: "9.500 / bln",
     rawPrice: 340000,
-    shortDesc: "Replika raksasa botol kaca Coca-Cola 2,5 meter dengan pintu samping engsel ayun, alur kaca timbul klasik, dan sandaran kepala tutup botol mahkota.",
+    shortDesc: "Replika raksasa botol kaca Coca-Cola 2,5 meter deng pintu samping engsel ayun, alur kaca timbul klasik, deng sandaran kapala tutup botol mahkota.",
     dimensions: "250cm x 85cm (Keliling lingkaran)",
-    lining: "Rak Kayu Internal dengan Busa Merah Khas Minuman Segar",
+    lining: "Rak Kayu Internal deng Busa Merah",
     aerodynamics: "Tutup botol mahkota kedap udara",
-    perks: "Grafis spanduk merah legendaris, nostalgia minuman abadi"
+    perks: "Grafis spanduk merah legendaris, kesegaran abadi sepanjang masa"
   },
   {
     id: "car",
-    title: "Peti Mobil Sedan Ditimbun Beko",
+    title: "Peti Oto Sedan Ditimbun Beko",
     category: "aviation",
     categoryLabel: "Pesawat & Kecepatan",
-    tagline: "Gak usah beli kotak kayu. Langsung kubur mobil sedan perak Anda.",
+    tagline: "Nda usah beli kotak kayu. Langsung kubur oto sedan kesayangan ngana.",
     image: "cof/Picture/WhatsApp%20Image%202026-11-27%20at%2016.27.23.jpeg",
     price: "7.800 / bln",
     rawPrice: 280000,
-    shortDesc: "Layanan derek excavator CAT 320 langsung ke bunker liang lahat bawah tanah. Mobil sedan 4 pintu lengkap dengan plat nomor resmi. Hemat biaya parkir selamanya.",
+    shortDesc: "Layanan derek excavator CAT 320 langsung kase turun oto sedan ka lubang kubur. Lengkap deng plat nomor resmi. Bebas biaya parkir di Megamas seumor hidop.",
     dimensions: "380cm x 165cm x 145cm",
     lining: "Jok Mobil Reclining Asli Pabrikan",
-    aerodynamics: "Power steering, radio FM disetel lagu tembang kenangan 24 jam",
-    perks: "Dua cup holder depan, laci dashboard, AC dingin semilir"
+    aerodynamics: "Power steering, radio FM disetel lagu tembang kenangan Manado 24 jam",
+    perks: "Dua cup holder kopi di muka, laci dashboard, AC dingin semilir"
   },
   {
     id: "testdrive-vessel",
     title: "Peti Minimalis Uji Coba Bersertifikat",
     category: "subversive",
     categoryLabel: "Liar & Nyeleneh",
-    tagline: "Diuji langsung di lapangan oleh teknisi berseragam rompi oranye.",
+    tagline: "Dites langsung di lapangan oleh teknisi pake rompi oranye proyek.",
     image: "cof/Picture/WhatsApp%20Image%202026-11-27%20at%2016.29.39.jpeg",
     price: "6.500 / bln",
     rawPrice: 230000,
-    shortDesc: "Model kotak kayu putih terbuka yang diuji coba langsung oleh spesialis ergonomi kami di atas bak truk di depan warga. Penopang pinggang teruji klinis.",
+    shortDesc: "Model kotak kayu putih terbuka yang dapa uji coba langsung oleh spesialis ergonomi di atas bak oto pikap di muka warga. Bantal pinggang teruji nyaman skali.",
     dimensions: "205cm x 70cm x 55cm",
     lining: "Kayu Lapis Alami dan Kain Linen Bersih",
-    aerodynamics: "Dek atas terbuka untuk ventilasi udara maksimal",
-    perks: "Sertifikat lolos uji rompi oranye Dishub, bebas jamur"
+    aerodynamics: "Dek atas terbuka for ventilasi udara lancar",
+    perks: "Sertifikat lolos uji rompi oranye proyek K3, bebas jamur"
   }
 ];
 
@@ -554,29 +554,29 @@ function closeCasketModal() {
  */
 const EPITAPH_TEMPLATES = {
   barbie: [
-    "Mati sesuai gaya hidup: wajib bertabur 8.500 kristal pink dan pantang kucel.",
-    "Jangan diganggu. Sedang touch-up lip gloss sebelum masuk pintu surga.",
-    "Tolong jangan ketuk kaca pink: Saya lagi bobo cantik bareng boneka Barbie."
+    "Mati sesuai gaya hidup: wajib 8.500 kristal pink deng pantang kucel.",
+    "Jangan dusu akang: Da touch-up lip gloss dulu sabalom maso pintu surga.",
+    "Jangan kotto depe kaca: Kita da bobo cantik deng boneka Barbie."
   ],
   practical: [
-    "Akhirnya dapat parkir gratis selamanya. Gak ada tukang parkir liar di dalam tanah.",
-    "Kan udah kubilang dari dulu: kubur sekalian mobil Hondanya.",
-    "Gak usah tabur bunga, tolong isiin air wiper mobil saya aja."
+    "Akhirnya dapa parkir gratis selamanya. Nda ada tukang parkir liar di dalang kubur.",
+    "Kan so bilang dari dulu: kubur sakalian deng depe oto sedan!",
+    "Nda usah siram aek mawar, tolong kase maso aek wiper jo di tangki oto."
   ],
   marine: [
-    "45 tahun hobi mancing di empang. Sekarang gantian saya yang dipancing ikan.",
-    "Jangan menangis: sirip punggung ikan ini tahan bocor dan anti rembes.",
-    "Tidur nyenyak bersama ikan mas gurame raksasa."
+    "40 taong mangael di Bunaken nda pernah dapa ikang se basar ini. Skarang ikang yang polo pa kita.",
+    "Jangan manangis: depe sirip ikang tahan bocor deng anti rembes aek ujang.",
+    "Tidor nyenyak dalang poro ikang goropa mas raksasa."
   ],
   goth: [
-    "Gendong ransel peti mati ini di KRL, penumpangnya langsung pada minggir semua.",
-    "Dijahit benang merah darah: jangan bangunkan saya sebelum kiamat.",
-    "Rebahan tenang di dalam 666 paku heksagonal kedap suara."
+    "Bawa ransel peti ini nae mikro, samua penumpang langsung kase lapang jalan.",
+    "Batahe deng benang merah: jangan kase bangun sabalom trompet malaikat babunyi.",
+    "Rebahan santai dalang 666 paku heksagonal kedap suara."
   ]
 };
 
 function generateEpitaphs() {
-  const rawName = epitaphName ? (epitaphName.value.trim() || "Budi Santoso") : "Budi Santoso";
+  const rawName = epitaphName ? (epitaphName.value.trim() || "Nyo Manado") : "Nyo Manado";
   const style = epitaphStyle ? (epitaphStyle.value || "barbie") : "barbie";
   const templates = EPITAPH_TEMPLATES[style] || EPITAPH_TEMPLATES.barbie;
 
@@ -764,7 +764,7 @@ document.addEventListener("DOMContentLoaded", () => {
     lockTermsBtn.addEventListener("click", () => {
       const selectedName = calcVessel.options[calcVessel.selectedIndex].getAttribute("data-name");
       const monthly = calcMonthlyResult ? calcMonthlyResult.textContent : "15.000";
-      alert(`Simulasi cicilan dikunci untuk ${selectedName}! Estimasi alokasi tabungan adalah Rp ${monthly} per bulan. Petugas loket liang lahat telah mencatat data Anda.`);
+      alert(`Simulasi cicilan dikunci for ${selectedName}! Estimasi alokasi tabungan Rp ${monthly} per bulan. Petugas loket liang lahat so catat ngana pe data.`);
       try { SoundEffects.klm(); } catch (_) {}
     });
   }
@@ -797,9 +797,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!isValid) return;
 
       const vesselTitle = modelInput.options[modelInput.selectedIndex].text;
-      const vestNotice = vestCheckbox.checked ? "Rompi oranye proyek keselamatan kerja K3 steril sudah disiapkan." : "Rompi keselamatan ditolak atas risiko gengsi pribadi.";
+      const vestNotice = vestCheckbox.checked ? "Rompi oranye proyek keselamatan kerja K3 steril so disiapkan." : "Rompi keselamatan ditolak atas risiko gengsi pribadi.";
 
-      toastMessage.textContent = `Jadwal tes rebahan berhasil dipesan untuk ${nameInput.value.trim()} di ${vesselTitle}. Konfirmasi terkirim ke ${emailInput.value.trim()}. ${vestNotice}`;
+      toastMessage.textContent = `Jadwal tes rebahan berhasil dipesan for ${nameInput.value.trim()} di ${vesselTitle}. Konfirmasi terkirim ka ${emailInput.value.trim()}. ${vestNotice}`;
       formSuccessToast.classList.remove("hidden");
       testDriveForm.reset();
 

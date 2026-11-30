@@ -1,8 +1,8 @@
 /**
  * LAST RIDE LUXURY - SCRIPT APLIKASI UTAMA (EDISI INDONESIA)
  * Mengelola katalog peti nyeleneh, pencarian & filter, soundboard akhirat (Web Audio API),
- * kanvas mercon kilau Barbie, kalkulator tukar tambah barang fana, generator tulisan nisan,
- * kuis jodoh peti, kalkulator cicilan 15.000/bln, dan aksesibilitas modal.
+ * kanvas mercon kilau Barbie, generator tulisan nisan kocak,
+ * kalkulator cicilan 15.000/bln, dan aksesibilitas modal.
  * Standar anti-slop: Tanpa em dash, interaksi nyata, fokus keyboard terjaga.
  */
 
@@ -187,33 +187,11 @@ let lastFocusedElement = null;
 // Soundboard Elements
 const soundCards = document.querySelectorAll(".sound-card");
 
-// Trade-In Elements
-const tradeItem = document.getElementById("tradeItem");
-const tradeCondition = document.getElementById("tradeCondition");
-const targetVessel = document.getElementById("targetVessel");
-const appraiseBtn = document.getElementById("appraiseBtn");
-const tradeInResult = document.getElementById("tradeInResult");
-const appraisalTitle = document.getElementById("appraisalTitle");
-const appraisalText = document.getElementById("appraisalText");
-const appraisalCode = document.getElementById("appraisalCode");
-
 // Epitaph Generator Elements
 const epitaphName = document.getElementById("epitaphName");
 const epitaphStyle = document.getElementById("epitaphStyle");
 const generateEpitaphBtn = document.getElementById("generateEpitaphBtn");
 const tombstonesGrid = document.getElementById("tombstonesGrid");
-
-// Quiz Elements
-const quizContainer = document.getElementById("quizContainer");
-const quizSteps = document.querySelectorAll(".quiz-step");
-const quizResultView = document.getElementById("quizResultView");
-const resultTitle = document.getElementById("resultTitle");
-const resultText = document.getElementById("resultText");
-const resultCardPreview = document.getElementById("resultCardPreview");
-const retakeQuizBtn = document.getElementById("retakeQuizBtn");
-const viewMatchedCasketBtn = document.getElementById("viewMatchedCasketBtn");
-const calculateQuizBtn = document.getElementById("calculateQuizBtn");
-let matchedCasketId = "barbie";
 
 // Calculator Elements
 const calcVessel = document.getElementById("calcVessel");
@@ -401,7 +379,7 @@ function triggerSparkleBlast() {
   try { SoundEffects.sparkle(); } catch (_) {}
 
   const colors = ["#ec4899", "#f43f5e", "#fbbf24", "#ffffff", "#f472b6", "#a855f7"];
-  const count = 90;
+  const count = 80;
 
   for (let i = 0; i < count; i++) {
     sparkleParticles.push({
@@ -598,174 +576,48 @@ const EPITAPH_TEMPLATES = {
 };
 
 function generateEpitaphs() {
-  const rawName = epitaphName.value.trim() || "Gusti";
-  const style = epitaphStyle.value || "barbie";
+  const rawName = epitaphName ? (epitaphName.value.trim() || "Budi Santoso") : "Budi Santoso";
+  const style = epitaphStyle ? (epitaphStyle.value || "barbie") : "barbie";
   const templates = EPITAPH_TEMPLATES[style] || EPITAPH_TEMPLATES.barbie;
 
-  tombstonesGrid.innerHTML = templates.map((text) => `
-    <div class="tombstone-card">
-      <div class="tombstone-head">R. I. P.</div>
-      <h3 class="tombstone-name">${rawName}</h3>
-      <span class="tombstone-years">1990 - 2026</span>
-      <p class="tombstone-quote">"${text}"</p>
-      <button type="button" class="tombstone-copy-btn" data-quote="${encodeURIComponent(text)}">
-        Salin Pesan Nisan
-      </button>
-    </div>
-  `).join("");
+  if (tombstonesGrid) {
+    tombstonesGrid.innerHTML = templates.map((text) => `
+      <div class="tombstone-card">
+        <div class="tombstone-head">R. I. P.</div>
+        <h3 class="tombstone-name">${rawName}</h3>
+        <span class="tombstone-years">1990 - 2026</span>
+        <p class="tombstone-quote">"${text}"</p>
+        <button type="button" class="tombstone-copy-btn" data-quote="${encodeURIComponent(text)}">
+          Salin Pesan Nisan
+        </button>
+      </div>
+    `).join("");
 
-  document.querySelectorAll(".tombstone-copy-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const q = decodeURIComponent(btn.getAttribute("data-quote"));
-      navigator.clipboard.writeText(`"${q}" - ${rawName}`).then(() => {
-        const orig = btn.textContent;
-        btn.textContent = "Tersalin ke Clipboard!";
-        setTimeout(() => { btn.textContent = orig; }, 1800);
+    document.querySelectorAll(".tombstone-copy-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const q = decodeURIComponent(btn.getAttribute("data-quote"));
+        navigator.clipboard.writeText(`"${q}" - ${rawName}`).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = "Tersalin ke Clipboard!";
+          setTimeout(() => { btn.textContent = orig; }, 1800);
+        });
       });
     });
-  });
+  }
 
   try { SoundEffects.flatline(); } catch (_) {}
-}
-
-/**
- * Kalkulator Tukar Tambah Barang Fana
- */
-function calculateTradeIn() {
-  const baseValue = parseFloat(tradeItem.value) || 0;
-  const mult = parseFloat(tradeCondition.value) || 1.0;
-  const target = targetVessel.value;
-
-  const tradeCredit = Math.round(baseValue * mult);
-  const itemText = tradeItem.options[tradeItem.selectedIndex].text;
-  const vesselText = targetVessel.options[targetVessel.selectedIndex].text;
-
-  appraisalTitle.textContent = `Diskon Rp ${tradeCredit.toLocaleString('id-ID')} Disetujui!`;
-  appraisalText.textContent = `Penilai barang rongsokan fana kami telah menaksir "${itemText}". Setelah Anda menyerahkan barang ini, potongan saldo sebesar Rp ${tradeCredit.toLocaleString('id-ID')} langsung dipotong dari biaya pelunasan "${vesselText}".`;
-  appraisalCode.textContent = `KODE DISKON: TUKAR-${target.toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`;
-
-  tradeInResult.classList.remove("hidden");
-  try { SoundEffects.leopard(); } catch (_) {}
-}
-
-/**
- * Logika Kuis Jodoh Peti
- */
-function setupQuiz() {
-  quizSteps.forEach(step => {
-    const radios = step.querySelectorAll('input[type="radio"]');
-    const nextBtn = step.querySelector(".next-step-btn");
-    const prevBtn = step.querySelector(".prev-step-btn");
-
-    radios.forEach(radio => {
-      radio.addEventListener("change", () => {
-        if (nextBtn) nextBtn.disabled = false;
-        if (calculateQuizBtn && step.getAttribute("data-step") === "3") {
-          calculateQuizBtn.disabled = false;
-        }
-      });
-    });
-
-    if (nextBtn) {
-      nextBtn.addEventListener("click", () => {
-        const currentStepNum = parseInt(step.getAttribute("data-step"), 10);
-        const nextStep = document.querySelector(`.quiz-step[data-step="${currentStepNum + 1}"]`);
-        if (nextStep) {
-          step.classList.remove("active");
-          nextStep.classList.add("active");
-          try { SoundEffects.klm(); } catch (_) {}
-        }
-      });
-    }
-
-    if (prevBtn) {
-      prevBtn.addEventListener("click", () => {
-        const currentStepNum = parseInt(step.getAttribute("data-step"), 10);
-        const prevStep = document.querySelector(`.quiz-step[data-step="${currentStepNum - 1}"]`);
-        if (prevStep) {
-          step.classList.remove("active");
-          prevStep.classList.add("active");
-        }
-      });
-    }
-  });
-
-  if (calculateQuizBtn) {
-    calculateQuizBtn.addEventListener("click", () => {
-      const q1 = document.querySelector('input[name="q1"]:checked')?.value || "barbie";
-      const q2 = document.querySelector('input[name="q2"]:checked')?.value || "leopard";
-
-      if (q1 === "barbie") {
-        matchedCasketId = "barbie";
-      } else if (q1 === "jet") {
-        matchedCasketId = "jet";
-      } else if (q1 === "fish") {
-        matchedCasketId = "fish";
-      } else if (q1 === "car") {
-        matchedCasketId = "car";
-      } else if (q2 === "lizard") {
-        matchedCasketId = "lizard";
-      } else if (q2 === "leopard") {
-        matchedCasketId = "leopard";
-      } else if (q2 === "coke") {
-        matchedCasketId = "coke";
-      } else {
-        matchedCasketId = "goth";
-      }
-
-      const casket = CASKET_INVENTORY.find(c => c.id === matchedCasketId);
-
-      resultTitle.textContent = casket.title;
-      resultText.textContent = `Berdasarkan selera Anda yang unik untuk "${casket.tagline}", peti ini dijamin bikin arwah Anda masuk alam baka dengan gengsi dan kemewahan tak tertandingi!`;
-
-      resultCardPreview.innerHTML = `
-        <img src="${casket.image}" alt="${casket.title}" class="result-preview-img" width="200" height="160">
-        <div class="result-preview-info">
-          <h4>${casket.title}</h4>
-          <p>${casket.shortDesc}</p>
-          <span style="font-weight:700; color:var(--accent); display:block; margin-top:8px;">Estimasi Cicilan: ${casket.price}</span>
-        </div>
-      `;
-
-      quizSteps.forEach(s => s.classList.remove("active"));
-      quizResultView.classList.remove("hidden");
-
-      if (matchedCasketId === "barbie") {
-        triggerSparkleBlast();
-      } else {
-        try { SoundEffects.sparkle(); } catch (_) {}
-      }
-    });
-  }
-
-  if (retakeQuizBtn) {
-    retakeQuizBtn.addEventListener("click", () => {
-      quizResultView.classList.add("hidden");
-      document.querySelectorAll('.quiz-card input[type="radio"]').forEach(r => r.checked = false);
-      document.querySelectorAll(".next-step-btn").forEach(b => b.disabled = true);
-      if (calculateQuizBtn) calculateQuizBtn.disabled = true;
-
-      const firstStep = document.querySelector('.quiz-step[data-step="1"]');
-      if (firstStep) firstStep.classList.add("active");
-    });
-  }
-
-  if (viewMatchedCasketBtn) {
-    viewMatchedCasketBtn.addEventListener("click", () => {
-      openCasketModal(matchedCasketId);
-    });
-  }
 }
 
 /**
  * Logika Kalkulator Cicilan
  */
 function updateFinancingCalculator() {
+  if (!calcVessel || !calcMonths) return;
   const basePrice = parseInt(calcVessel.value, 10) || 540000;
   const months = parseInt(calcMonths.value, 10) || 36;
   
-  calcMonthsValue.textContent = `${months} Bulan`;
-  summaryTerm.textContent = `${months} Bulan`;
+  if (calcMonthsValue) calcMonthsValue.textContent = `${months} Bulan`;
+  if (summaryTerm) summaryTerm.textContent = `${months} Bulan`;
 
   let addonsTotal = 0;
   addonCheckboxes.forEach(cb => {
@@ -777,10 +629,10 @@ function updateFinancingCalculator() {
   const grandTotal = basePrice + addonsTotal;
   const monthly = Math.round(grandTotal / months);
 
-  summaryBasePrice.textContent = basePrice.toLocaleString('id-ID');
-  summaryAddonsPrice.textContent = addonsTotal.toLocaleString('id-ID');
-  summaryTotalPrice.textContent = grandTotal.toLocaleString('id-ID');
-  calcMonthlyResult.textContent = monthly.toLocaleString('id-ID');
+  if (summaryBasePrice) summaryBasePrice.textContent = basePrice.toLocaleString('id-ID');
+  if (summaryAddonsPrice) summaryAddonsPrice.textContent = addonsTotal.toLocaleString('id-ID');
+  if (summaryTotalPrice) summaryTotalPrice.textContent = grandTotal.toLocaleString('id-ID');
+  if (calcMonthlyResult) calcMonthlyResult.textContent = monthly.toLocaleString('id-ID');
 }
 
 /**
@@ -792,13 +644,15 @@ document.addEventListener("DOMContentLoaded", () => {
   generateEpitaphs();
 
   let searchTimeout;
-  casketSearch.addEventListener("input", (e) => {
-    clearTimeout(searchTimeout);
-    searchTimeout = setTimeout(() => {
-      currentSearch = e.target.value;
-      renderCatalog();
-    }, 150);
-  });
+  if (casketSearch) {
+    casketSearch.addEventListener("input", (e) => {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => {
+        currentSearch = e.target.value;
+        renderCatalog();
+      }, 150);
+    });
+  }
 
   filterBtns.forEach(btn => {
     btn.addEventListener("click", () => {
@@ -809,15 +663,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  resetFiltersBtn.addEventListener("click", () => {
-    currentFilter = "all";
-    currentSearch = "";
-    casketSearch.value = "";
-    filterBtns.forEach(b => b.classList.toggle("active", b.getAttribute("data-filter") === "all"));
-    renderCatalog();
-  });
+  if (resetFiltersBtn) {
+    resetFiltersBtn.addEventListener("click", () => {
+      currentFilter = "all";
+      currentSearch = "";
+      if (casketSearch) casketSearch.value = "";
+      filterBtns.forEach(b => b.classList.toggle("active", b.getAttribute("data-filter") === "all"));
+      renderCatalog();
+    });
+  }
 
-  sparkleBlastBtn.addEventListener("click", triggerSparkleBlast);
+  if (sparkleBlastBtn) sparkleBlastBtn.addEventListener("click", triggerSparkleBlast);
   if (heroSparkleBtn) heroSparkleBtn.addEventListener("click", triggerSparkleBlast);
   if (barbieSparkleAudioBtn) barbieSparkleAudioBtn.addEventListener("click", triggerSparkleBlast);
 
@@ -834,61 +690,63 @@ document.addEventListener("DOMContentLoaded", () => {
     generateEpitaphBtn.addEventListener("click", generateEpitaphs);
   }
 
-  if (appraiseBtn) {
-    appraiseBtn.addEventListener("click", calculateTradeIn);
+  if (themeSelect) {
+    themeSelect.addEventListener("change", (e) => {
+      const selected = e.target.value;
+      document.body.setAttribute("data-theme", selected);
+      try {
+        localStorage.setItem("lastRideTheme", selected);
+      } catch (_) {}
+      if (selected === "barbie") {
+        triggerSparkleBlast();
+      }
+    });
   }
-
-  themeSelect.addEventListener("change", (e) => {
-    const selected = e.target.value;
-    document.body.setAttribute("data-theme", selected);
-    try {
-      localStorage.setItem("lastRideTheme", selected);
-    } catch (_) {}
-    if (selected === "barbie") {
-      triggerSparkleBlast();
-    }
-  });
 
   try {
     const savedTheme = localStorage.getItem("lastRideTheme");
-    if (savedTheme) {
+    if (savedTheme && themeSelect) {
       document.body.setAttribute("data-theme", savedTheme);
       themeSelect.value = savedTheme;
     }
   } catch (_) {}
 
-  closeModalBtn.addEventListener("click", closeCasketModal);
-  modalCloseSecondaryBtn.addEventListener("click", closeCasketModal);
-  casketModal.addEventListener("cancel", (e) => {
-    e.preventDefault();
-    closeCasketModal();
-  });
-
-  casketModal.addEventListener("click", (e) => {
-    const rect = casketModal.getBoundingClientRect();
-    const isInDialog = (
-      rect.top <= e.clientY &&
-      e.clientY <= rect.top + rect.height &&
-      rect.left <= e.clientX &&
-      e.clientX <= rect.left + rect.width
-    );
-    if (!isInDialog) {
+  if (closeModalBtn) closeModalBtn.addEventListener("click", closeCasketModal);
+  if (modalCloseSecondaryBtn) modalCloseSecondaryBtn.addEventListener("click", closeCasketModal);
+  if (casketModal) {
+    casketModal.addEventListener("cancel", (e) => {
+      e.preventDefault();
       closeCasketModal();
-    }
-  });
+    });
 
-  modalBookBtn.addEventListener("click", () => {
-    const id = modalBookBtn.getAttribute("data-id");
-    closeCasketModal();
-    const tdSelect = document.getElementById("tdModel");
-    if (tdSelect) {
-      tdSelect.value = id;
-    }
-    const testDriveSection = document.getElementById("testdrive");
-    if (testDriveSection) {
-      testDriveSection.scrollIntoView({ behavior: "smooth" });
-    }
-  });
+    casketModal.addEventListener("click", (e) => {
+      const rect = casketModal.getBoundingClientRect();
+      const isInDialog = (
+        rect.top <= e.clientY &&
+        e.clientY <= rect.top + rect.height &&
+        rect.left <= e.clientX &&
+        e.clientX <= rect.left + rect.width
+      );
+      if (!isInDialog) {
+        closeCasketModal();
+      }
+    });
+  }
+
+  if (modalBookBtn) {
+    modalBookBtn.addEventListener("click", () => {
+      const id = modalBookBtn.getAttribute("data-id");
+      closeCasketModal();
+      const tdSelect = document.getElementById("tdModel");
+      if (tdSelect) {
+        tdSelect.value = id;
+      }
+      const testDriveSection = document.getElementById("testdrive");
+      if (testDriveSection) {
+        testDriveSection.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  }
 
   document.querySelectorAll('[data-action="open-modal"]').forEach(btn => {
     btn.addEventListener("click", () => {
@@ -897,57 +755,59 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  setupQuiz();
-
-  calcVessel.addEventListener("change", updateFinancingCalculator);
-  calcMonths.addEventListener("input", updateFinancingCalculator);
+  if (calcVessel) calcVessel.addEventListener("change", updateFinancingCalculator);
+  if (calcMonths) calcMonths.addEventListener("input", updateFinancingCalculator);
   addonCheckboxes.forEach(cb => cb.addEventListener("change", updateFinancingCalculator));
   updateFinancingCalculator();
 
-  lockTermsBtn.addEventListener("click", () => {
-    const selectedName = calcVessel.options[calcVessel.selectedIndex].getAttribute("data-name");
-    const monthly = calcMonthlyResult.textContent;
-    alert(`Simulasi cicilan dikunci untuk ${selectedName}! Estimasi alokasi tabungan Anda adalah Rp ${monthly} selama ${calcMonths.value} bulan. Petugas loket liang lahat kami telah mencatat data Anda.`);
-    try { SoundEffects.klm(); } catch (_) {}
-  });
+  if (lockTermsBtn) {
+    lockTermsBtn.addEventListener("click", () => {
+      const selectedName = calcVessel.options[calcVessel.selectedIndex].getAttribute("data-name");
+      const monthly = calcMonthlyResult ? calcMonthlyResult.textContent : "15.000";
+      alert(`Simulasi cicilan dikunci untuk ${selectedName}! Estimasi alokasi tabungan adalah Rp ${monthly} per bulan. Petugas loket liang lahat telah mencatat data Anda.`);
+      try { SoundEffects.klm(); } catch (_) {}
+    });
+  }
 
-  testDriveForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const nameInput = document.getElementById("tdName");
-    const emailInput = document.getElementById("tdEmail");
-    const modelInput = document.getElementById("tdModel");
-    const vestCheckbox = document.getElementById("tdVest");
+  if (testDriveForm) {
+    testDriveForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("tdName");
+      const emailInput = document.getElementById("tdEmail");
+      const modelInput = document.getElementById("tdModel");
+      const vestCheckbox = document.getElementById("tdVest");
 
-    let isValid = true;
+      let isValid = true;
 
-    if (!nameInput.value.trim()) {
-      nameInput.classList.add("invalid");
-      isValid = false;
-    } else {
-      nameInput.classList.remove("invalid");
-    }
+      if (!nameInput.value.trim()) {
+        nameInput.classList.add("invalid");
+        isValid = false;
+      } else {
+        nameInput.classList.remove("invalid");
+      }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(emailInput.value.trim())) {
-      emailInput.classList.add("invalid");
-      isValid = false;
-    } else {
-      emailInput.classList.remove("invalid");
-    }
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(emailInput.value.trim())) {
+        emailInput.classList.add("invalid");
+        isValid = false;
+      } else {
+        emailInput.classList.remove("invalid");
+      }
 
-    if (!isValid) return;
+      if (!isValid) return;
 
-    const vesselTitle = modelInput.options[modelInput.selectedIndex].text;
-    const vestNotice = vestCheckbox.checked ? "Rompi oranye proyek keselamatan kerja K3 steril sudah disiapkan untuk Anda." : "Rompi keselamatan ditolak atas risiko gengsi pribadi pelanggan.";
+      const vesselTitle = modelInput.options[modelInput.selectedIndex].text;
+      const vestNotice = vestCheckbox.checked ? "Rompi oranye proyek keselamatan kerja K3 steril sudah disiapkan." : "Rompi keselamatan ditolak atas risiko gengsi pribadi.";
 
-    toastMessage.textContent = `Jadwal tes rebahan berhasil dipesan untuk ${nameInput.value.trim()} di ${vesselTitle}. Konfirmasi terkirim ke ${emailInput.value.trim()}. ${vestNotice}`;
-    formSuccessToast.classList.remove("hidden");
-    testDriveForm.reset();
+      toastMessage.textContent = `Jadwal tes rebahan berhasil dipesan untuk ${nameInput.value.trim()} di ${vesselTitle}. Konfirmasi terkirim ke ${emailInput.value.trim()}. ${vestNotice}`;
+      formSuccessToast.classList.remove("hidden");
+      testDriveForm.reset();
 
-    try { SoundEffects.excavator(); } catch (_) {}
+      try { SoundEffects.excavator(); } catch (_) {}
 
-    setTimeout(() => {
-      formSuccessToast.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }, 100);
-  });
+      setTimeout(() => {
+        formSuccessToast.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 100);
+    });
+  }
 });

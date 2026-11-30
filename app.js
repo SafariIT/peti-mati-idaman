@@ -10,14 +10,14 @@
 const CASKET_INVENTORY = [
   {
     id: "barbie",
-    title: "Paket Barbie Edisi St. Peter",
+    title: "Paket Barbie Edisi Peti Gacor",
     category: "camp",
     categoryLabel: "Glamour & Centil",
     tagline: "Ayo Barbie, torang party di alam baka selamanya!",
     image: "cof/Picture/Limited%20edtion.jpeg",
     price: "15.000 / bln",
     rawPrice: 540000,
-    shortDesc: "Paket terbatas resmi St. Peter Funeral Services Manado. Rangka peti bertabur 8.500 kristal pink bling-bling, logo Barbie resmi, karangan bunga boneka, guci abu mawar keramik, deng gaun malam putri duyung.",
+    shortDesc: "Paket terbatas resmi Peti Gacor Funeral Services Manado. Rangka peti bertabur 8.500 kristal pink bling-bling, logo Barbie resmi, karangan bunga boneka, guci abu mawar keramik, deng gaun malam putri duyung.",
     dimensions: "210cm x 75cm x 65cm",
     lining: "Sutra Pink Berlian Jahitan Timbul",
     aerodynamics: "Indeks Kilau Kristal: 9.8 (Biking silau tukang gali kubur)",
@@ -241,6 +241,9 @@ function toggleDiskoTanahMusic() {
 function updateDiskoMusicUI(isPlaying) {
   if (diskoPlayerWidget) {
     diskoPlayerWidget.classList.toggle("is-playing", isPlaying);
+    if (isPlaying) {
+      diskoPlayerWidget.classList.remove("waiting-autoplay");
+    }
   }
   if (headerMusicBtn) {
     headerMusicBtn.classList.toggle("is-active", isPlaying);
@@ -255,6 +258,51 @@ function updateDiskoMusicUI(isPlaying) {
   if (diskoBadgeText) {
     diskoBadgeText.textContent = isPlaying ? "LIVE DISKO" : "DISKO TANAH";
   }
+}
+
+/**
+ * Logika Autoplay Otomatis Saat Website Dibuka
+ * 1. Mencoba langsung play audio otomatis.
+ * 2. Jika browser menahan autoplay unmuted, pasang listener satu kali ke seluruh window
+ *    sehingga interaksi pertama apa pun (klik, sentuh, scroll, ketik) langsung menyalakan lagu!
+ */
+function attemptAutoplay() {
+  if (!diskoTanahAudio) return;
+
+  const playPromise = diskoTanahAudio.play();
+  if (playPromise !== undefined) {
+    playPromise.then(() => {
+      updateDiskoMusicUI(true);
+    }).catch(() => {
+      // Browser menahan autoplay unmuted sebelum ada interaksi pengguna
+      if (diskoPlayerWidget) {
+        diskoPlayerWidget.classList.add("waiting-autoplay");
+      }
+      if (diskoBadgeText) {
+        diskoBadgeText.textContent = "KLIK FOR PLAY";
+      }
+      setupFirstInteractionAutoplay();
+    });
+  }
+}
+
+function setupFirstInteractionAutoplay() {
+  const triggerEvents = ["click", "touchstart", "keydown", "scroll", "pointerdown"];
+
+  const handleFirstInteraction = () => {
+    if (diskoTanahAudio && diskoTanahAudio.paused) {
+      diskoTanahAudio.play().then(() => {
+        updateDiskoMusicUI(true);
+      }).catch(() => {});
+    }
+    triggerEvents.forEach(evt => {
+      window.removeEventListener(evt, handleFirstInteraction, { capture: true });
+    });
+  };
+
+  triggerEvents.forEach(evt => {
+    window.addEventListener(evt, handleFirstInteraction, { capture: true, once: true });
+  });
 }
 
 /**
@@ -693,6 +741,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initSparkleCanvas();
   renderCatalog();
   generateEpitaphs();
+  attemptAutoplay();
 
   let searchTimeout;
   if (casketSearch) {

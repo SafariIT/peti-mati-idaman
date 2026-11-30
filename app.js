@@ -210,6 +210,53 @@ const testDriveForm = document.getElementById("testDriveForm");
 const formSuccessToast = document.getElementById("formSuccessToast");
 const toastMessage = document.getElementById("toastMessage");
 
+// Disko Tanah Music Elements
+const diskoTanahAudio = document.getElementById("diskoTanahAudio");
+const diskoPlayerWidget = document.getElementById("diskoPlayerWidget");
+const diskoPlayBtn = document.getElementById("diskoPlayBtn");
+const diskoPlayIcon = document.getElementById("diskoPlayIcon");
+const diskoBadgeText = document.getElementById("diskoBadgeText");
+const diskoMinimizeBtn = document.getElementById("diskoMinimizeBtn");
+const headerMusicBtn = document.getElementById("headerMusicBtn");
+const heroMusicBtn = document.getElementById("heroMusicBtn");
+
+/**
+ * Kontrol Pemutar Musik Disko Tanah (Tian Storm - KEKER)
+ */
+function toggleDiskoTanahMusic() {
+  if (!diskoTanahAudio) return;
+
+  if (diskoTanahAudio.paused) {
+    diskoTanahAudio.play().then(() => {
+      updateDiskoMusicUI(true);
+    }).catch(err => {
+      console.warn("Autoplay ditahan oleh browser:", err);
+    });
+  } else {
+    diskoTanahAudio.pause();
+    updateDiskoMusicUI(false);
+  }
+}
+
+function updateDiskoMusicUI(isPlaying) {
+  if (diskoPlayerWidget) {
+    diskoPlayerWidget.classList.toggle("is-playing", isPlaying);
+  }
+  if (headerMusicBtn) {
+    headerMusicBtn.classList.toggle("is-active", isPlaying);
+  }
+  if (heroMusicBtn) {
+    heroMusicBtn.classList.toggle("is-active", isPlaying);
+    heroMusicBtn.innerHTML = isPlaying ? "&#9208; Jeda Disko Tanah" : "&#127925; Putar Disko Tanah";
+  }
+  if (diskoPlayIcon) {
+    diskoPlayIcon.innerHTML = isPlaying ? "&#10074;&#10074;" : "&#9658;";
+  }
+  if (diskoBadgeText) {
+    diskoBadgeText.textContent = isPlaying ? "LIVE DISKO" : "DISKO TANAH";
+  }
+}
+
 /**
  * Inisialisasi Web Audio Context pada interaksi pengguna
  */
@@ -228,6 +275,10 @@ function getAudioContext() {
  * Generator Efek Suara Synthesizer
  */
 const SoundEffects = {
+  diskotanah() {
+    toggleDiskoTanahMusic();
+  },
+
   klm() {
     const ctx = getAudioContext();
     const now = ctx.currentTime;
@@ -676,6 +727,28 @@ document.addEventListener("DOMContentLoaded", () => {
   if (sparkleBlastBtn) sparkleBlastBtn.addEventListener("click", triggerSparkleBlast);
   if (heroSparkleBtn) heroSparkleBtn.addEventListener("click", triggerSparkleBlast);
   if (barbieSparkleAudioBtn) barbieSparkleAudioBtn.addEventListener("click", triggerSparkleBlast);
+
+  // Event Listeners Musik Disko Tanah
+  if (diskoPlayBtn) diskoPlayBtn.addEventListener("click", toggleDiskoTanahMusic);
+  if (headerMusicBtn) headerMusicBtn.addEventListener("click", toggleDiskoTanahMusic);
+  if (heroMusicBtn) heroMusicBtn.addEventListener("click", toggleDiskoTanahMusic);
+
+  if (diskoMinimizeBtn) {
+    diskoMinimizeBtn.addEventListener("click", () => {
+      if (diskoPlayerWidget) {
+        diskoPlayerWidget.classList.toggle("is-minimized");
+        const isMin = diskoPlayerWidget.classList.contains("is-minimized");
+        diskoMinimizeBtn.innerHTML = isMin ? "&#43;" : "&minus;";
+        diskoMinimizeBtn.setAttribute("aria-label", isMin ? "Perbesar pemutar musik" : "Perkecil pemutar musik");
+      }
+    });
+  }
+
+  if (diskoTanahAudio) {
+    diskoTanahAudio.addEventListener("play", () => updateDiskoMusicUI(true));
+    diskoTanahAudio.addEventListener("pause", () => updateDiskoMusicUI(false));
+    diskoTanahAudio.addEventListener("ended", () => updateDiskoMusicUI(false));
+  }
 
   soundCards.forEach(card => {
     card.addEventListener("click", () => {

@@ -1534,6 +1534,247 @@ button {
   z-index: 9999;
 }
 
+/* Header Music Pill Button */
+.music-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(236, 72, 153, 0.15);
+  border: 1px solid rgba(236, 72, 153, 0.45);
+  color: #f472b6;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.music-pill-btn:hover,
+.music-pill-btn.is-active {
+  background: linear-gradient(135deg, #ec4899, #db2777);
+  color: #fff;
+  border-color: #ec4899;
+  box-shadow: 0 0 16px rgba(236, 72, 153, 0.55);
+}
+
+.music-pill-btn.is-active .music-icon {
+  animation: bounceNote 0.8s infinite alternate ease-in-out;
+}
+
+@keyframes bounceNote {
+  from { transform: scale(0.9) rotate(-10deg); }
+  to { transform: scale(1.2) rotate(10deg); }
+}
+
+/* Featured Sound Card for Song */
+.sound-card-featured {
+  border-color: rgba(236, 72, 153, 0.6) !important;
+  background: linear-gradient(145deg, rgba(236, 72, 153, 0.12), rgba(30, 27, 75, 0.5)) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.sound-card-featured::before {
+  content: "PALING GACOR!";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #ec4899;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.5px;
+}
+
+/* Floating Disko Tanah Music Widget */
+.disko-player-widget {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(15, 15, 20, 0.94);
+  border: 1px solid rgba(236, 72, 153, 0.5);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7), 0 0 20px rgba(236, 72, 153, 0.25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: calc(100vw - 32px);
+}
+
+.disko-player-widget.is-playing {
+  border-color: #ec4899;
+  box-shadow: 0 8px 32px rgba(236, 72, 153, 0.45), 0 0 30px rgba(251, 191, 36, 0.3);
+}
+
+.disko-disk {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f43f5e 20%, #1e1b4b 22%, #09090b 70%, #ec4899 100%);
+  border: 2px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+}
+
+.is-playing .disko-disk {
+  animation: spinDisk 3.5s linear infinite;
+}
+
+@keyframes spinDisk {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.disko-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  user-select: none;
+}
+
+.disko-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #fbbf24;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.disko-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.is-playing .disko-badge-dot {
+  background: #ef4444;
+  animation: pulseDot 1s infinite alternate;
+}
+
+@keyframes pulseDot {
+  from { transform: scale(0.85); opacity: 0.7; }
+  to { transform: scale(1.35); opacity: 1; }
+}
+
+.disko-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 175px;
+}
+
+.disko-artist {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Equalizer Visualizer Bars */
+.disko-equalizer {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+  padding: 0 4px;
+}
+
+.eq-bar {
+  width: 3px;
+  height: 4px;
+  background: #ec4899;
+  border-radius: 2px;
+  transition: height 0.15s ease;
+}
+
+.is-playing .eq-bar:nth-child(1) { animation: eqAnim 0.7s infinite alternate ease-in-out; }
+.is-playing .eq-bar:nth-child(2) { animation: eqAnim 0.5s infinite alternate 0.2s ease-in-out; }
+.is-playing .eq-bar:nth-child(3) { animation: eqAnim 0.8s infinite alternate 0.1s ease-in-out; }
+.is-playing .eq-bar:nth-child(4) { animation: eqAnim 0.6s infinite alternate 0.3s ease-in-out; }
+
+@keyframes eqAnim {
+  0% { height: 4px; background: #ec4899; }
+  50% { height: 18px; background: #fbbf24; }
+  100% { height: 8px; background: #3b82f6; }
+}
+
+/* Controls */
+.disko-play-btn {
+  background: linear-gradient(135deg, #ec4899, #db2777);
+  color: #ffffff;
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+  flex-shrink: 0;
+}
+
+.disko-play-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 16px rgba(236, 72, 153, 0.7);
+}
+
+.disko-minimize-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px 6px;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.disko-minimize-btn:hover {
+  color: #ffffff;
+}
+
+/* Minimized mode */
+.disko-player-widget.is-minimized .disko-info,
+.disko-player-widget.is-minimized .disko-equalizer {
+  display: none;
+}
+
+.disko-player-widget.is-minimized {
+  padding: 6px 10px;
+}
+
+@media (max-width: 600px) {
+  .disko-player-widget {
+    bottom: 16px;
+    right: 16px;
+    padding: 6px 12px;
+  }
+  .disko-title {
+    max-width: 120px;
+  }
+}
+
 /* Animations */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(6px); }

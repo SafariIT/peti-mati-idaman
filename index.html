@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Last Ride Luxury: Butik peti mati idaman paling nyeleneh dan estetik. Dari peti Barbie serba pink, pesawat jet KLM, ikan gurame raksasa, sampai kubur mobil langsung pakai beko.">
+  <title>Last Ride Luxury | Butik Peti Mati Idaman & Peristirahatan Kocak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="obsidian">
+  <a href="#catalog" class="skip-link">Loncat ke katalog peti</a>
+
+  <!-- Top Announcement Bar -->
+  <aside class="announcement-bar" aria-label="Promo cicilan khusus">
+    <div class="container announcement-inner">
+      <span class="announcement-highlight">PROMO SPESIAL ST. PETER:</span>
+      <span>Paket Barbie Dream cuma 15.000/bulan tenor 36 bulan (Bunga 0%, Bebas Resah Akhirat).</span>
+      <a href="#financing" class="announcement-link">Hitung Cicilan</a>
+    </div>
+  </aside>
+
+  <!-- Main Navigation Header -->
+  <header class="site-header">
+    <div class="container header-container">
+      <div class="brand">
+        <a href="#hero" class="brand-link">
+          <span class="brand-monogram">LR</span>
+          <div class="brand-text">
+            <span class="brand-name">LAST RIDE</span>
+            <span class="brand-tag">HAUTE MORTUAIRE INDONESIA</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="main-nav" aria-label="Navigasi Utama">
+        <ul class="nav-list">
+          <li><a href="#hero" class="nav-link">Beranda</a></li>
+          <li><a href="#catalog" class="nav-link">Gudang Peti</a></li>
+          <li><a href="#soundboard" class="nav-link">Soundboard</a></li>
+          <li><a href="#tradein" class="nav-link">Tukar Tambah</a></li>
+          <li><a href="#epitaphs" class="nav-link">Generator Nisan</a></li>
+          <li><a href="#reviews" class="nav-link">Testimoni Arwah</a></li>
+          <li><a href="#publish" class="nav-link">Host Gratis</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Theme Switcher -->
+        <div class="theme-control">
+          <label for="themeSelect" class="sr-only">Pilih tema tampilan</label>
+          <select id="themeSelect" class="theme-select" aria-label="Pemilih Tema Warna">
+            <option value="obsidian">Tema: Hitam Khidmat (Obsidian)</option>
+            <option value="barbie">Tema: Pink Centil (Barbiecore)</option>
+            <option value="emerald">Tema: Zamrud Malam (Emerald)</option>
+          </select>
+        </div>
+
+        <!-- Confetti / Sparkle Blast Button -->
+        <button id="sparkleBlastBtn" class="sparkle-btn" type="button" aria-label="Tembakkan kerlap-kerlip berlian">
+          <span aria-hidden="true">&#10024;</span>
+          <span class="sparkle-label">Kerlap-Kerlip!</span>
+        </button>
+
+        <a href="#testdrive" class="btn btn-primary header-cta">Tes Rebahan</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-kicker">Arsitektur Peristirahatan Idaman</div>
+          <h1 class="hero-title">Ngapain Istirahat Tenang Kalau Bisa Istirahat Gaya?</h1>
+          <p class="hero-description">
+            Kotak kayu jati cokelat polos itu kuno dan membosankan.
+            Di Last Ride Luxury, peristirahatan terakhir Anda harus seheboh, sekocak, dan se-ikonik gaya hidup Anda di dunia.
+            Dari peti Barbie bertabur 8.500 kristal pink berkilau, pesawat jet KLM rute surga, ikan mas raksasa, sampai kubur mobil sedan langsung pakai beko, kami siap melayani selera Anda.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#catalog" class="btn btn-primary btn-large">Bongkar Gudang Peti</a>
+            <a href="#quiz" class="btn btn-secondary btn-large">Kuis Jodoh Peti</a>
+            <button type="button" class="btn btn-secondary btn-large" id="heroSparkleBtn">Tes Mercon Pink</button>
+          </div>
+
+          <div class="hero-guarantees">
+            <div class="guarantee-item">
+              <span class="guarantee-value">100%</span>
+              <span class="guarantee-label">Desain Kustom Nyeleneh</span>
+            </div>
+            <div class="guarantee-item">
+              <span class="guarantee-value">0%</span>
+              <span class="guarantee-label">Kayu Triplek Polos</span>
+            </div>
+            <div class="guarantee-item">
+              <span class="guarantee-value">Kekal</span>
+              <span class="guarantee-label">Garansi Gengsi Abadi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card-featured">
+            <div class="featured-badge">Mahakarya Terlaris</div>
+            <img 
+              src="cof/Picture/Limited%20edtion.jpeg" 
+              alt="Paket Glamour Barbie menampilkan peti bertabur kristal pink, karangan bunga boneka Barbie, guci keramik, dan gaun malam" 
+              class="hero-img" 
+              width="600" 
+              height="600"
+              fetchpriority="high"
+            >
+            <div class="featured-caption">
+              <h3>Paket Barbie Edisi St. Peter</h3>
+              <p>Taburan 8.500 kristal imitasi berkilau, logo Barbie resmi, karangan bunga boneka, dan gaun malam pink.</p>
+              <div class="featured-price">Mulai 15.000 / bulan (Cicilan 36x)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Spotlight Section: St. Peter Barbie Package -->
+    <section id="showcase" class="section showcase-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Rilisan Edisi Terbatas</span>
+          <h2 class="section-title">Paket Abadi Barbie™ Sparkle Spesial</h2>
+          <p class="section-subtitle">
+            Kolaborasi resmi bersama St. Peter Funeral Services. Karena waktu di dunia Anda seorang diva, di surga pun Anda harus tetap glowing maksimal.
+          </p>
+        </div>
+
+        <div class="showcase-detail-grid">
+          <div class="showcase-media">
+            <div class="media-frame">
+              <img 
+                src="cof/Picture/Limited%20edtion.jpeg" 
+                alt="Display lengkap paket pemakaman Barbie St. Peter mencakup peti, guci, gaun malam, dan karangan bunga boneka"
+                width="550" 
+                height="550"
+                class="showcase-photo"
+              >
+            </div>
+          </div>
+
+          <div class="showcase-specs-card">
+            <h3 class="specs-title">Kelengkapan Resmi Paket Barbie</h3>
+            <ul class="specs-list">
+              <li>
+                <strong>Peti Kristal Pink Glamour:</strong> Rangka baja kokoh dilapisi lebih dari 8.500 butir permata imitasi berkilau dan tulisan timbul logo Barbie orisinal.
+              </li>
+              <li>
+                <strong>Karangan Bunga Boneka Barbie:</strong> Rangkaian bunga duka cita mewah bermahkota boneka Barbie anggun bergaun chiffon pink.
+              </li>
+              <li>
+                <strong>Guci Abu Mawar Keramik:</strong> Bertekstur taburan kuarsa pink dengan ukiran kelopak mawar untuk kenang-kenangan keluarga.
+              </li>
+              <li>
+                <strong>Gaun Malam Putri Duyung Pink:</strong> Dipajang megah di manekin satin untuk busana resmi keberangkatan Anda ke alam baka.
+              </li>
+              <li>
+                <strong>Sepasang Lilin Mawar Kristal:</strong> Lilin pink berukir mawar di dalam wadah kaca bertabur permata.
+              </li>
+            </ul>
+
+            <div class="showcase-pricing-box">
+              <div class="pricing-label">Skema Cicilan Resmi St. Peter</div>
+              <div class="pricing-amount">15.000 <span>/ bulan</span></div>
+              <div class="pricing-subtext">Pilihan tenor fleksibel sampai 36 bulan. Bunga 0% bebas riba akhirat.</div>
+              <div class="showcase-action-group">
+                <button class="btn btn-primary" type="button" data-action="open-modal" data-id="barbie">Bongkar Cetak Biru Peti</button>
+                <a href="#financing" class="btn btn-secondary">Simulasi Jadwal Cicilan</a>
+                <button type="button" class="btn btn-secondary" id="barbieSparkleAudioBtn">Dengarkan Suara Kilau</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Afterlife Soundboard -->
+    <section id="soundboard" class="section soundboard-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Audio Interaktif Akhirat</span>
+          <h2 class="section-title">Soundboard Suara Menuju Surga</h2>
+          <p class="section-subtitle">
+            Cicipi suasana audio perjalanan terakhir Anda. Dibuat langsung lewat synthesizer Web Audio browser tanpa perlu download file audio apapun.
+          </p>
+        </div>
+
+        <div class="soundboard-grid">
+          <button type="button" class="sound-card" data-sound="klm">
+            <span class="sound-emoji" aria-hidden="true">&#9992;</span>
+            <span class="sound-title">Bel Sabuk Pengaman Pesawat KLM</span>
+            <span class="sound-desc">"Ting-tong: Kapten berbicara. Kita telah mencapai ketinggian jelajah menuju pintu surga."</span>
+          </button>
+
+          <button type="button" class="sound-card" data-sound="sparkle">
+            <span class="sound-emoji" aria-hidden="true">&#10024;</span>
+            <span class="sound-title">Dentingan Kilau Berlian Barbie</span>
+            <span class="sound-desc">Melodi harpa magis pembawa aura glowing di liang lahat.</span>
+          </button>
+
+          <button type="button" class="sound-card" data-sound="fish">
+            <span class="sound-emoji" aria-hidden="true">&#128031;</span>
+            <span class="sound-title">Gelembung Air Ikan Gurame</span>
+            <span class="sound-desc">Efek suara letupan air hidrodinamis untuk ketenangan dasar laut.</span>
+          </button>
+
+          <button type="button" class="sound-card" data-sound="excavator">
+            <span class="sound-emoji" aria-hidden="true">&#128668;</span>
+            <span class="sound-title">Alarm Mundur Beko Excavator</span>
+            <span class="sound-desc">Tet... tet... tet... saat mobil sedan perak Anda diturunkan ke liang lahat.</span>
+          </button>
+
+          <button type="button" class="sound-card" data-sound="leopard">
+            <span class="sound-emoji" aria-hidden="true">&#128006;</span>
+            <span class="sound-title">Bass Jedag-Jedug Macan Tutul</span>
+            <span class="sound-desc">Dentuman sub-bass 808 dugem pengiring lampu neon kolong bawah 360 derajat.</span>
+          </button>
+
+          <button type="button" class="sound-card" data-sound="flatline">
+            <span class="sound-emoji" aria-hidden="true">&#128292;</span>
+            <span class="sound-title">Monitor Jantung & Kord Organ</span>
+            <span class="sound-desc">Bip monitor jantung yang langsung disambung kord organ sakral nan khidmat.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Vault: Full Filterable Casket Catalog -->
+    <section id="catalog" class="section catalog-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Gudang Penyimpanan</span>
+          <h2 class="section-title">Armada Peti Paling Gila di Dunia</h2>
+          <p class="section-subtitle">
+            Semua peti dalam koleksi kami dibuat untuk mereka yang menolak dikubur secara biasa-biasa saja.
+          </p>
+        </div>
+
+        <!-- Filter and Search Toolbar -->
+        <div class="catalog-toolbar" role="search" aria-label="Filter koleksi peti">
+          <div class="search-input-wrapper">
+            <label for="casketSearch" class="sr-only">Cari peti berdasarkan kata kunci</label>
+            <input 
+              type="text" 
+              id="casketSearch" 
+              class="search-field" 
+              placeholder="Cari peti (contoh: ikan, pesawat, macan, mobil, barbie)..."
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="filter-pill-group" role="group" aria-label="Filter kategori peti">
+            <button type="button" class="filter-btn active" data-filter="all">Semua Armada (9)</button>
+            <button type="button" class="filter-btn" data-filter="camp">Glamour & Centil</button>
+            <button type="button" class="filter-btn" data-filter="aviation">Pesawat & Kecepatan</button>
+            <button type="button" class="filter-btn" data-filter="fauna">Fauna & Akuatik</button>
+            <button type="button" class="filter-btn" data-filter="subversive">Liar & Nyeleneh</button>
+          </div>
+        </div>
+
+        <!-- Catalog Status Live Region -->
+        <div id="catalogStatus" class="sr-only" aria-live="polite">Menampilkan 9 armada peti</div>
+
+        <!-- Catalog Grid -->
+        <div id="casketGrid" class="casket-grid">
+          <!-- Dynamic cards injected via JavaScript from our curated catalogue -->
+        </div>
+
+        <!-- Empty State (R-27 compliant) -->
+        <div id="emptyCatalogState" class="empty-state hidden">
+          <div class="empty-icon" aria-hidden="true">&#9760;</div>
+          <h3 class="empty-title">Peti Yang Anda Cari Tidak Ditemukan</h3>
+          <p class="empty-text">
+            Kami sudah menggeledah seluruh liang lahat, tapi peti itu tidak ada. Kami spesialis desain nyeleneh, tapi permintaan Anda sepertinya kelewat aneh!
+          </p>
+          <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Reset Pencarian & Tampilkan Semua</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Matchmaker Quiz -->
+    <section id="quiz" class="section quiz-section">
+      <div class="container">
+        <div class="quiz-wrapper">
+          <div class="section-header text-center">
+            <span class="section-tag">Diagnostik Kepribadian</span>
+            <h2 class="section-title">Kuis Jodoh Peti Mati Idaman</h2>
+            <p class="section-subtitle">
+              Jawab 3 pertanyaan jujur seputar gaya hidup Anda untuk menemukan peti mati yang paling cocok dengan jiwa Anda.
+            </p>
+          </div>
+
+          <div id="quizContainer" class="quiz-card">
+            <!-- Step 1 -->
+            <fieldset class="quiz-step active" data-step="1">
+              <legend class="quiz-question">Pertanyaan 1: Bagaimana gaya Anda saat mendarat di Pintu Surga?</legend>
+              <div class="quiz-options">
+                <label class="quiz-option">
+                  <input type="radio" name="q1" value="barbie">
+                  <span class="option-label">Banjir kilau pink dengan pantulan 8.500 butir permata bling-bling</span>
+                </label>
+                <label class="quiz-option">
+                  <input type="radio" name="q1" value="jet">
+                  <span class="option-label">Kecepatan jelajah Mach 0.85 dengan dorongan turbin pesawat jet KLM</span>
+                </label>
+                <label class="quiz-option">
+                  <input type="radio" name="q1" value="fish">
+                  <span class="option-label">Meluncur anggun di kedalaman air bagai ikan mas gurame raksasa</span>
+                </label>
+                <label class="quiz-option">
+                  <input type="radio" name="q1" value="car">
+                  <span class="option-label">Duduk santai di balik kemudi mobil sedan hatchback perak tahun 98</span>
+                </label>
+              </div>
+              <div class="quiz-actions">
+                <button type="button" class="btn btn-primary next-step-btn" disabled>Pertanyaan Berikutnya</button>
+              </div>
+            </fieldset>
+
+            <!-- Step 2 -->
+            <fieldset class="quiz-step" data-step="2">
+              <legend class="quiz-question">Pertanyaan 2: Apa prioritas utama Anda di alam kubur?</legend>
+              <div class="quiz-options">
+                <label class="quiz-option">
+                  <input type="radio" name="q2" value="lizard">
+                  <span class="option-label">Bikin jantungan arkeolog masa depan dengan leher rumbai kadal purba 2,7 meter</span>
+                </label>
+                <label class="quiz-option">
+                  <input type="radio" name="q2" value="leopard">
+                  <span class="option-label">Lampu neon kolong bawah 360 derajat dan pegangan akrilik kristal ala bos mafia</span>
+                </label>
+                <label class="quiz-option">
+                  <input type="radio" name="q2" value="coke">
+                  <span class="option-label">Menjaga kesegaran botol kaca Coca-Cola dingin yang berkarbonasi abadi</span>
+                </label>
+                <label class="quiz-option">
+                  <input type="radio" name="q2" value="goth">
+                  <span class="option-label">Menghidupkan aura penguasa kegelapan dengan ransel paku pentagram 666</span>
+                </label>
+              </div>
+              <div class="quiz-actions">
+                <button type="button" class="btn btn-secondary prev-step-btn">Sebelumnya</button>
+                <button type="button" class="btn btn-primary next-step-btn" disabled>Pertanyaan Terakhir</button>
+              </div>
+            </fieldset>
+
+            <!-- Step 3 -->
+            <fieldset class="quiz-step" data-step="3">
+              <legend class="quiz-question">Pertanyaan 3: Apa reaksi para pelayat saat Anda dimasukkan ke liang lahat?</legend>
+              <div class="quiz-options">
+                <label class="quiz-option">
+                  <input type="radio" name="q3" value="flamboyant">
+                  <span class="option-label">"Gila, niat banget! Puterin lagu Barbie Girl sekarang juga!"</span>
+                </label>
+                <label class="quiz-option">
+                  <input type="radio" name="q3" value="practical">
+                  <span class="option-label">"Serius mobil Hondanya langsung ditimbun pakai beko excavator?"</span>
+                </label>
+                <label class="quiz-option">
+                  <input type="radio" name="q3" value="shock">
+                  <span class="option-label">"Itu ikan gurame bakar ukuran raksasa atau peti jenazah beneran?"</span>
+                </label>
+                <label class="quiz-option">
+                  <input type="radio" name="q3" value="swag">
+                  <span class="option-label">"Bulu macan tutul sama lampu neon kolongnya silau banget bro!"</span>
+                </label>
+              </div>
+              <div class="quiz-actions">
+                <button type="button" class="btn btn-secondary prev-step-btn">Sebelumnya</button>
+                <button type="button" class="btn btn-primary" id="calculateQuizBtn" disabled>Cari Jodoh Peti Saya</button>
+              </div>
+            </fieldset>
+
+            <!-- Quiz Result View -->
+            <div id="quizResultView" class="quiz-result-view hidden" aria-live="polite">
+              <div class="result-header">
+                <span class="result-badge">Peti Takdir Anda</span>
+                <h3 id="resultTitle" class="result-title">Menghitung takdir akhirat Anda...</h3>
+                <p id="resultText" class="result-text"></p>
+              </div>
+              <div id="resultCardPreview" class="result-card-preview">
+                <!-- Injected via app.js -->
+              </div>
+              <div class="result-actions">
+                <button type="button" id="retakeQuizBtn" class="btn btn-secondary">Ulangi Kuis</button>
+                <button type="button" id="viewMatchedCasketBtn" class="btn btn-primary">Lihat Spesifikasi Lengkap</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW: Interactive Mortal Trade-In Valuation Calculator -->
+    <section id="tradein" class="section tradein-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Likuidasi Harta Duniawi</span>
+          <h2 class="section-title">Kalkulator Tukar Tambah Barang Fana</h2>
+          <p class="section-subtitle">
+            Harta dunia tidak bisa dibawa mati, tapi bisa ditukar tambah! Tukarkan kendaraan harian atau perabotan lama Anda untuk potongan harga peti idaman.
+          </p>
+        </div>
+
+        <div class="tradein-card">
+          <form id="tradeInForm" class="tradein-grid">
+            <div class="form-group">
+              <label for="tradeItem">Barang Duniawi Yang Mau Ditukar:</label>
+              <select id="tradeItem" class="form-control">
+                <option value="12000000">Mobil Honda Civic 97 (Kondisi alternator bunyi decit tikus)</option>
+                <option value="4500000">Treadmill nganggur yang beralih fungsi jadi jemuran handuk</option>
+                <option value="1800000">Peti kayu cokelat standar sisa krisis paruh baya</option>
+                <option value="250000">Rak buku lemari triplek IKEA (Kondisi agak melengkung)</option>
+                <option value="8500000">PC Gaming lampu RGB yang jarang dinyalain karena lembur kerja</option>
+                <option value="0">Kartu member gym 3 tahun yang gak pernah dipake sama sekali</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="tradeCondition">Kondisi Barang Fana Tersebut:</label>
+              <select id="tradeCondition" class="form-control">
+                <option value="1.0">Mulus Simpanan Kakek (Jarang jalan)</option>
+                <option value="0.7">Pemakaian Wajar (Banyak remah biskuit dan debu)</option>
+                <option value="1.3">Agak Berhantu (Menambah nilai jual mistis pasar)</option>
+                <option value="0.4">Disambung pakai lakban hitam dan doa restu orang tua</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="targetVessel">Target Peti Idaman:</label>
+              <select id="targetVessel" class="form-control">
+                <option value="barbie">Paket Barbie Edisi St. Peter</option>
+                <option value="jet">Peti Pesawat Jet KLM Langit Ketujuh</option>
+                <option value="fish">Peti Ikan Mas Gurame Abadi</option>
+                <option value="car">Peti Mobil Sedan Ditimbun Beko</option>
+                <option value="leopard">Peti Macan Tutul Lampu Neon Dugem</option>
+              </select>
+            </div>
+
+            <div class="tradein-action">
+              <button type="button" id="appraiseBtn" class="btn btn-primary btn-block">Taksir Nilai Tukar Tambah</button>
+            </div>
+          </form>
+
+          <div id="tradeInResult" class="tradein-result hidden" aria-live="polite">
+            <div class="result-badge">Sertifikat Taksiran Resmi</div>
+            <h3 id="appraisalTitle" class="appraisal-title">Rp 0 Saldo Disetujui</h3>
+            <p id="appraisalText" class="appraisal-text"></p>
+            <div class="appraisal-code" id="appraisalCode">KODE KUPON: DISKON-BARBIE-AKHIRAT</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW: Interactive Epitaph & Tombstone Generator -->
+    <section id="epitaphs" class="section epitaph-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Copywriting Kuburan</span>
+          <h2 class="section-title">Generator Tulisan Batu Nisan Kocak</h2>
+          <p class="section-subtitle">
+            Jangan serahkan kata-kata terakhir Anda pada kerabat yang sedang panik. Ketik nama Anda dan biarkan sistem kami memahat pesan nisan paling jujur.
+          </p>
+        </div>
+
+        <div class="epitaph-wrapper">
+          <div class="epitaph-controls">
+            <div class="form-group">
+              <label for="epitaphName">Nama Lengkap Anda:</label>
+              <input type="text" id="epitaphName" class="form-control" placeholder="Contoh: Gusti atau Budi" value="Gusti">
+            </div>
+
+            <div class="form-group">
+              <label for="epitaphStyle">Gaya Pesan Nisan:</label>
+              <select id="epitaphStyle" class="form-control">
+                <option value="barbie">Diva Barbie Centil & Glamour</option>
+                <option value="practical">Warga Pemilik Mobil Santai</option>
+                <option value="marine">Kapten Mancing Empang Misterius</option>
+                <option value="goth">Penguasa Emo Kegelapan Bawah Tanah</option>
+              </select>
+            </div>
+
+            <button type="button" id="generateEpitaphBtn" class="btn btn-primary">Pahat Nisan Saya</button>
+          </div>
+
+          <div id="tombstonesGrid" class="tombstones-grid">
+            <!-- Dynamically populated tombstone cards -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Test Lie-Down Experience (Featuring the Real Photo of Test Driver) -->
+    <section id="testdrive" class="section testdrive-section">
+      <div class="container">
+        <div class="testdrive-grid">
+          <div class="testdrive-image-box">
+            <img 
+              src="cof/Picture/WhatsApp%20Image%202026-11-27%20at%2016.29.39.jpeg" 
+              alt="Petugas teknisi uji mutu berompi oranye proyek sedang menguji kenyamanan peti mati putih di bak truk di hadapan warga" 
+              class="testdrive-photo"
+              width="500" 
+              height="350"
+            >
+            <div class="photo-caption-card">
+              <span class="badge-live">Uji Nyata Lapangan</span>
+              <p>Kepala Teknisi Ergonomi menguji bantalan pinggang langsung di atas bak truk di siang bolong disaksikan warga.</p>
+            </div>
+          </div>
+
+          <div class="testdrive-content">
+            <span class="section-tag">Jaminan Kualitas Mutu</span>
+            <h2 class="section-title">Jadwalkan Sesi Uji Rebahan Gratis</h2>
+            <p class="section-description">
+              Beli mobil saja wajib test drive di jalan raya, masa tidur untuk selamanya tidak dicoba dulu bantalnya?
+              Showroom kami menyediakan uji coba rebahan gratis selama 15 menit dengan pengawasan petugas bersertifikat rompi oranye proyek.
+            </p>
+
+            <form id="testDriveForm" class="testdrive-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="tdName">Nama Lengkap Anda <span class="required">*</span></label>
+                  <input type="text" id="tdName" name="fullName" required placeholder="Contoh: Gusti Pradana" class="form-control">
+                  <span class="form-error" id="nameError">Harap masukkan nama lengkap Anda.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="tdEmail">Alamat Email <span class="required">*</span></label>
+                  <input type="email" id="tdEmail" name="email" required placeholder="Contoh: gusti@alamakhirat.com" class="form-control">
+                  <span class="form-error" id="emailError">Harap masukkan alamat email yang valid.</span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="tdModel">Peti Pilihan Untuk Uji Rebahan</label>
+                  <select id="tdModel" name="model" class="form-control">
+                    <option value="barbie">Paket Barbie Edisi St. Peter (Kristal Pink)</option>
+                    <option value="jet">Peti Pesawat Jet KLM Langit Ketujuh</option>
+                    <option value="fish">Peti Ikan Mas Gurame Abadi</option>
+                    <option value="lizard">Peti Kadal Purba Leher Rumbai</option>
+                    <option value="leopard">Peti Macan Tutul Lampu Neon Dugem</option>
+                    <option value="coke">Peti Botol Kaca Coca-Cola Jadul</option>
+                    <option value="car">Peti Mobil Sedan Ditimbun Beko</option>
+                    <option value="goth">Ransel Peti Taktis Sekte 666</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="tdPosture">Gaya Rebahan Favorit Anda</label>
+                  <select id="tdPosture" name="posture" class="form-control">
+                    <option value="dracula">Gaya Drakula Klasik (Tangan silang di dada)</option>
+                    <option value="superman">Gaya Superman (Satu tangan mengacung ke atas)</option>
+                    <option value="sidesleeper">Gaya Tidur Miring (Tekuk lutut santai)</option>
+                    <option value="relaxed">Gaya Santai Pantai (Kedua tangan di belakang kepala)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group checkbox-group">
+                <label class="custom-checkbox">
+                  <input type="checkbox" id="tdVest" name="safetyVest" checked>
+                  <span class="checkbox-box" aria-hidden="true"></span>
+                  <span class="checkbox-text">Sediakan rompi oranye proyek standar Satpol PP / Dishub saat sesi rebahan saya.</span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Konfirmasi Slot Uji Rebahan</button>
+            </form>
+
+            <div id="formSuccessToast" class="form-toast hidden" role="status" aria-live="polite">
+              <div class="toast-title">Jadwal Uji Coba Terdaftar</div>
+              <p class="toast-message" id="toastMessage"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW: Posthumous Customer Testimonials -->
+    <section id="reviews" class="section reviews-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Ulasan Alam Kubur</span>
+          <h2 class="section-title">Kabar & Testimoni Dari Alam Baka</h2>
+          <p class="section-subtitle">
+            100% ulasan tanpa paksaan yang disalurkan melalui dukun medium spiritual resmi kami.
+          </p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote">"Pantulan kristal pink di dalam tanah estetik banget. Tetangga sebelah yang pakai peti kayu jati biasa langsung minder dan gak berani nyapa."</p>
+            <div class="reviewer-meta">
+              <strong>Brenda K.</strong>
+              <span>Menghuni Paket Barbie St. Peter (Blok B, Liang No. 14)</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote">"Gak ada turbulensi, bebas biaya bagasi, dan legroom-nya super lega. Mendarat di surga 15 menit lebih awal dari jadwal perkiraan."</p>
+            <div class="reviewer-meta">
+              <strong>Kapten Arthur V.</strong>
+              <span>Mengudara di Peti Pesawat Jet KLM Langit Ketujuh</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote">"Ngapain bayar mahal buat beli peti kayu kalau mobil sedan saya sudah punya AC dan tape kaset? Ini tempat parkir gratis terbaik se-kabupaten."</p>
+            <div class="reviewer-meta">
+              <strong>Dave R.</strong>
+              <span>Parkir Abadi di Peti Mobil Sedan Beko</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote">"45 tahun saya mancing di empang gak pernah dapet ikan segede ini. Sekarang malah saya yang masuk ke perut ikan. Karma manis."</p>
+            <div class="reviewer-meta">
+              <strong>Pak Yanto 'Si Pemancing'</strong>
+              <span>Berdiam di dalam Peti Ikan Mas Gurame Abadi</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Financing & Layaway Calculator -->
+    <section id="financing" class="section financing-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Skema Pembayaran Fleksibel</span>
+          <h2 class="section-title">Kalkulator Cicilan Akhirat Idaman</h2>
+          <p class="section-subtitle">
+            Berdasarkan skema resmi St. Peter Funeral Services: 15.000 per bulan tenor hingga 36 bulan.
+          </p>
+        </div>
+
+        <div class="calculator-grid">
+          <div class="calculator-controls-card">
+            <h3 class="calc-card-title">Atur Paket Cicilan Anda</h3>
+
+            <!-- Vessel Selection -->
+            <div class="calc-group">
+              <label for="calcVessel" class="calc-label">Pilihan Armada Peti</label>
+              <select id="calcVessel" class="calc-select">
+                <option value="540000" data-name="Paket Barbie Edisi St. Peter">Paket Barbie Edisi St. Peter (Harga Dasar: 540.000)</option>
+                <option value="720000" data-name="Peti Pesawat Jet KLM Langit Ketujuh">Peti Pesawat Jet KLM Langit Ketujuh (Harga Dasar: 720.000)</option>
+                <option value="380000" data-name="Peti Ikan Mas Gurame Abadi">Peti Ikan Mas Gurame Abadi (Harga Dasar: 380.000)</option>
+                <option value="650000" data-name="Peti Kadal Purba Leher Rumbai">Peti Kadal Purba Leher Rumbai (Harga Dasar: 650.000)</option>
+                <option value="490000" data-name="Peti Macan Tutul Lampu Neon Dugem">Peti Macan Tutul Lampu Neon Dugem (Harga Dasar: 490.000)</option>
+                <option value="340000" data-name="Peti Botol Kaca Coca-Cola Jadul">Peti Botol Kaca Coca-Cola Jadul (Harga Dasar: 340.000)</option>
+                <option value="280000" data-name="Peti Mobil Sedan Ditimbun Beko">Peti Mobil Sedan Ditimbun Beko (Harga Dasar: 280.000)</option>
+                <option value="190000" data-name="Ransel Peti Taktis Sekte 666">Ransel Peti Taktis Sekte 666 (Harga Dasar: 190.000)</option>
+              </select>
+            </div>
+
+            <!-- Months Slider -->
+            <div class="calc-group">
+              <div class="calc-label-row">
+                <label for="calcMonths" class="calc-label">Jangka Waktu Tenor</label>
+                <span id="calcMonthsValue" class="calc-val-pill">36 Bulan</span>
+              </div>
+              <input type="range" id="calcMonths" min="12" max="60" step="6" value="36" class="range-slider">
+              <div class="range-markers">
+                <span>12 bln</span>
+                <span>24 bln</span>
+                <span>36 bln (Standar St. Peter)</span>
+                <span>48 bln</span>
+                <span>60 bln</span>
+              </div>
+            </div>
+
+            <!-- Add-ons Checklist -->
+            <div class="calc-group">
+              <span class="calc-label">Aksesoris Tambahan Bikin Heboh</span>
+              <div class="addons-list">
+                <label class="addon-item">
+                  <input type="checkbox" class="addon-checkbox" value="35000">
+                  <span class="addon-text">Paket Lampu Neon Kolong Bawah 360 Derajat (12V)</span>
+                  <span class="addon-price">+35.000</span>
+                </label>
+                <label class="addon-item">
+                  <input type="checkbox" class="addon-checkbox" value="18000">
+                  <span class="addon-text">Dudukan Gelas Minuman Titanium di Liang Lahat</span>
+                  <span class="addon-price">+18.000</span>
+                </label>
+                <label class="addon-item">
+                  <input type="checkbox" class="addon-checkbox" value="45000">
+                  <span class="addon-text">Guci Keramik Pink Senada & Gaun Malam Putri Duyung</span>
+                  <span class="addon-price">+45.000</span>
+                </label>
+                <label class="addon-item">
+                  <input type="checkbox" class="addon-checkbox" value="25000">
+                  <span class="addon-text">Layanan Penurunan Langsung Pakai Beko Excavator</span>
+                  <span class="addon-price">+25.000</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calculator Results Summary -->
+          <div class="calculator-summary-card">
+            <h3 class="calc-card-title">Ringkasan Estimasi Cicilan</h3>
+            <div class="summary-metric">
+              <div class="metric-label">Investasi Tabungan Bulanan</div>
+              <div class="metric-big" id="calcMonthlyResult">15.000</div>
+              <div class="metric-unit">per bulan (Bunga 0%, Tanpa Denda)</div>
+            </div>
+
+            <div class="summary-breakdown">
+              <div class="breakdown-row">
+                <span>Harga Dasar Peti:</span>
+                <span id="summaryBasePrice">540.000</span>
+              </div>
+              <div class="breakdown-row">
+                <span>Total Aksesoris:</span>
+                <span id="summaryAddonsPrice">0</span>
+              </div>
+              <div class="breakdown-row">
+                <span>Durasi Tenor:</span>
+                <span id="summaryTerm">36 Bulan</span>
+              </div>
+              <div class="breakdown-row total-row">
+                <span>Total Biaya Peti:</span>
+                <span id="summaryTotalPrice">540.000</span>
+              </div>
+            </div>
+
+            <div class="summary-callout">
+              <strong>Jaminan Fleksibel:</strong> Kontrak cicilan dapat dialihkan sewaktu-waktu. Jika sebelum meninggal hobi Anda berubah dari mancing ikan jadi penerbang pesawat, tipe peti dapat ditukar tanpa potongan penalti!
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" id="lockTermsBtn">Kunci Simulasi Cicilan Ini</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW: How to Publish Online for Free Section -->
+    <section id="publish" class="section publish-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Panduan Pasang Online</span>
+          <h2 class="section-title">Cara Publish Website Ini Online Secara Gratis</h2>
+          <p class="section-subtitle">
+            Mau kirim link website peti kocak ini ke grup WhatsApp teman atau keluarga? Ini 3 cara paling gampang dan 100% gratis tanpa bayar sepeser pun.
+          </p>
+        </div>
+
+        <div class="publish-cards-grid">
+          <!-- Method 1: Netlify Drop -->
+          <article class="publish-card featured-deploy">
+            <div class="publish-step-num">Cara 1: Paling Cepat (30 Detik Tanpa Koding)</div>
+            <h3 class="publish-card-title">Netlify Drop</h3>
+            <p class="publish-card-desc">Tinggal drag and drop (tarik dan lepas) folder proyek ini ke browser, langsung dapat link web aktif.</p>
+            <ol class="publish-steps">
+              <li>Buka website <strong>app.netlify.com/drop</strong> di browser.</li>
+              <li>Login pakai akun Google atau GitHub gratis.</li>
+              <li>Tarik dan lepas folder proyek <code>Random</code> ini langsung ke kotak di layar.</li>
+              <li>Selesai! Dalam 15 detik Netlify langsung kasih link online gratis seperti <code>https://peti-mati-kocak.netlify.app</code>.</li>
+            </ol>
+          </article>
+
+          <!-- Method 2: GitHub Pages -->
+          <article class="publish-card">
+            <div class="publish-step-num">Cara 2: Permanen & Populer</div>
+            <h3 class="publish-card-title">GitHub Pages</h3>
+            <p class="publish-card-desc">Standar gratis selamanya buat portofolio atau website statis.</p>
+            <ol class="publish-steps">
+              <li>Buka <strong>github.com</strong> lalu klik <strong>New Repository</strong>.</li>
+              <li>Upload file <code>index.html</code>, <code>styles.css</code>, <code>app.js</code>, dan folder <code>cof/</code>.</li>
+              <li>Buka menu <strong>Settings</strong> &gt; <strong>Pages</strong>.</li>
+              <li>Pada bagian "Branch", pilih <code>main</code> lalu klik <strong>Save</strong>.</li>
+              <li>Website Anda langsung online permanen di <code>https://username.github.io/nama-repo/</code>!</li>
+            </ol>
+          </article>
+
+          <!-- Method 3: Instant Share Tunnel -->
+          <article class="publish-card">
+            <div class="publish-step-num">Cara 3: Link Instan Langsung Sebar</div>
+            <h3 class="publish-card-title">Local Tunnel (1 Perintah)</h3>
+            <p class="publish-card-desc">Bikin link publik dari laptop Anda yang sedang jalan sekarang juga tanpa perlu upload file.</p>
+            <ol class="publish-steps">
+              <li>Buka PowerShell di folder proyek ini.</li>
+              <li>Ketik: <code>npx localtunnel --port 8080</code> lalu tekan Enter.</li>
+              <li>Akan muncul link publik gratis seperti <code>https://peti-gokil.loca.lt</code>.</li>
+              <li>Kirim link itu ke teman di WhatsApp, mereka langsung bisa buka di HP masing-masing!</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specific Product FAQ (R-28 Compliant) -->
+    <section id="faq" class="section faq-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Tanya Jawab Jujur</span>
+          <h2 class="section-title">Pertanyaan Yang Paling Sering Terlintas</h2>
+          <p class="section-subtitle">
+            Jawaban seputar perizinan TPU, daya tahan kristal Barbie di dalam tanah, dan regulasi beko excavator.
+          </p>
+        </div>
+
+        <div class="faq-accordion" id="faqAccordion">
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Apakah petugas TPU / makam setempat mau menerima peti ikan gurame atau pesawat KLM?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Ukuran liang kubur standar umumnya berkisar 1 meter x 2,2 meter. Peti Ikan Mas Gurame dan Paket Barbie muat dengan leluasa. Untuk Peti Pesawat Jet KLM, sayap fiberglass kami rancang agar dapat dilepas pasang dengan mudah saat penurunan ke liang lahat. Khusus untuk mobil sedan yang ditimbun beko excavator, kami sarankan tanah pemakaman pribadi keluarga atau koordinasi dengan RT/RW setempat.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Apakah butiran kristal berlian di Paket Barbie tahan lama di dalam tanah?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Setiap butir kristal imitasi direkatkan menggunakan lem epoksi berkekuatan tinggi tahan tekanan tanah dan kelembapan bawah tanah. Meski tubuh kembali ke tanah, kilau kristal Barbie diperkirakan tetap utuh selama 10.000 tahun, memastikan peradaban masa depan tahu bahwa Anda punya selera glamour tingkat tinggi.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Bagaimana kalau operator beko salah menurunkan mobil ke liang yang lain?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Operator alat berat kami adalah mekanik alat berat bersertifikasi resmi. Seperti yang terlihat pada foto dokumentasi asli kami, mobil sedan diturunkan secara presisi menggunakan tali sling sintetis 3 titik langsung ke dalam bunker terowongan bata yang sudah dicor semen.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Apakah Ransel Peti Sekte 666 bisa dipakai harian dulu buat ngantor atau kuliah?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Bisa banget! Ransel ini dilengkapi bantalan bahu ergonomis empuk, bahan kulit sintetis tahan air hujan, dan slot khusus laptop/tablet. Banyak pelanggan yang memakainya untuk membawa bekal makan siang, baju olahraga, dan kesedihan hidup di KRL sebelum akhirnya dipakai untuk upacara pemakaman.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Apakah cicilan 15.000 per bulan Paket Barbie sudah termasuk gaun malam pink?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Sudah lengkap! Paket resmi mencakup peti kristal pink, karangan bunga boneka Barbie bergaun, guci keramik abu mawar, sepasang lilin berukir mawar, dan gaun malam putri duyung pink anggun seperti yang tertera pada foto brosur asli kami.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-monogram">LR</span>
+          <div class="brand-text">
+            <span class="brand-name">LAST RIDE LUXURY</span>
+            <span class="brand-tag">Butik Peristirahatan Idaman & Nyeleneh</span>
+          </div>
+          <p class="footer-motto">
+            Hidup cuma sekali, tapi peristirahatan terakhir itu abadi. Jangan mau dikubur di kotak kayu membosankan!
+          </p>
+        </div>
+
+        <div class="footer-nav-col">
+          <h4 class="footer-heading">Koleksi Peti</h4>
+          <ul class="footer-links">
+            <li><a href="#catalog">Paket Barbie St. Peter</a></li>
+            <li><a href="#catalog">Pesawat Jet KLM</a></li>
+            <li><a href="#catalog">Ikan Mas Gurame Abadi</a></li>
+            <li><a href="#catalog">Macan Tutul Lampu Neon</a></li>
+            <li><a href="#catalog">Kadal Purba Leher Rumbai</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <h4 class="footer-heading">Fitur Interaktif</h4>
+          <ul class="footer-links">
+            <li><a href="#soundboard">Soundboard Akhirat</a></li>
+            <li><a href="#tradein">Tukar Tambah Barang Fana</a></li>
+            <li><a href="#epitaphs">Generator Batu Nisan</a></li>
+            <li><a href="#reviews">Testimoni Arwah</a></li>
+            <li><a href="#publish">Cara Pasang Online Gratis</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Last Ride Luxury Indonesia. Seluruh foto peti asli tanpa rekayasa AI.</p>
+        <p class="footer-disclaimer">Situs satir dan komedi persembahan khusus untuk hiburan. Tidak ada arwah yang tersinggung selama pembuatan website ini.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Casket Detail Modal Dialog (R-32, R-39 compliant) -->
+  <dialog id="casketModal" class="casket-modal" aria-labelledby="modalCasketTitle">
+    <div class="modal-inner">
+      <button type="button" id="closeModalBtn" class="modal-close-btn" aria-label="Tutup dialog cetak biru peti">&times;</button>
+      
+      <div class="modal-grid">
+        <div class="modal-media">
+          <img id="modalCasketImg" src="" alt="" class="modal-photo" width="500" height="400">
+          <div class="modal-caption" id="modalCasketCaption"></div>
+        </div>
+
+        <div class="modal-info">
+          <div class="modal-header-meta">
+            <span class="modal-category" id="modalCategory">Kategori</span>
+            <span class="modal-price" id="modalPrice">Harga</span>
+          </div>
+
+          <h2 id="modalCasketTitle" class="modal-title">Judul Peti</h2>
+          <p id="modalDescription" class="modal-description"></p>
+
+          <div class="modal-specs-block">
+            <h3>Spesifikasi Cetak Biru Teknis</h3>
+            <table class="specs-table">
+              <tbody>
+                <tr>
+                  <th scope="row">Dimensi Ukuran:</th>
+                  <td id="specDimensions">Standar</td>
+                </tr>
+                <tr>
+                  <th scope="row">Lapisan Interior:</th>
+                  <td id="specLining">Sutra / Satin</td>
+                </tr>
+                <tr>
+                  <th scope="row">Aerodinamika / Apung:</th>
+                  <td id="specAero">N/A</td>
+                </tr>
+                <tr>
+                  <th scope="row">Fasilitas Akhirat:</th>
+                  <td id="specPerks">Gengsi maksimal</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-primary" id="modalBookBtn">Pilih Untuk Sesi Tes Rebahan</button>
+            <button type="button" class="btn btn-secondary" id="modalCloseSecondaryBtn">Kembali Ke Gudang</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Sparkle Canvas Overlay -->
+  <canvas id="sparkleCanvas" class="sparkle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>

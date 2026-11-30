@@ -220,6 +220,28 @@ const diskoMinimizeBtn = document.getElementById("diskoMinimizeBtn");
 const headerMusicBtn = document.getElementById("headerMusicBtn");
 const heroMusicBtn = document.getElementById("heroMusicBtn");
 
+// Mobile Navigation Drawer Elements
+const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+const mobileNavDrawer = document.getElementById("mobileNavDrawer");
+const closeMobileNavBtn = document.getElementById("closeMobileNavBtn");
+const mobileNavBackdrop = document.getElementById("mobileNavBackdrop");
+const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+
+function openMobileNav() {
+  if (!mobileNavDrawer) return;
+  mobileNavDrawer.removeAttribute("hidden");
+  if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", "true");
+  document.body.style.overflow = "hidden";
+  if (closeMobileNavBtn) closeMobileNavBtn.focus();
+}
+
+function closeMobileNav() {
+  if (!mobileNavDrawer) return;
+  mobileNavDrawer.setAttribute("hidden", "");
+  if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", "false");
+  document.body.style.overflow = "";
+}
+
 /**
  * Kontrol Pemutar Musik Disko Tanah (Tian Storm - KEKER)
  */
@@ -798,6 +820,24 @@ document.addEventListener("DOMContentLoaded", () => {
     diskoTanahAudio.addEventListener("pause", () => updateDiskoMusicUI(false));
     diskoTanahAudio.addEventListener("ended", () => updateDiskoMusicUI(false));
   }
+
+  // Event Listeners Menu Navigasi Mobile
+  if (mobileMenuBtn) mobileMenuBtn.addEventListener("click", openMobileNav);
+  if (closeMobileNavBtn) closeMobileNavBtn.addEventListener("click", closeMobileNav);
+  if (mobileNavBackdrop) mobileNavBackdrop.addEventListener("click", closeMobileNav);
+
+  mobileNavLinks.forEach(link => {
+    link.addEventListener("click", () => {
+      closeMobileNav();
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && mobileNavDrawer && !mobileNavDrawer.hasAttribute("hidden")) {
+      closeMobileNav();
+      if (mobileMenuBtn) mobileMenuBtn.focus();
+    }
+  });
 
   soundCards.forEach(card => {
     card.addEventListener("click", () => {

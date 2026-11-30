@@ -76,9 +76,48 @@
         </button>
 
         <a href="#testdrive" class="btn btn-primary header-cta">Tes Rebahan</a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Buka Menu Navigasi" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <span class="hamburger-box" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span class="mobile-menu-label">Menu</span>
+        </button>
       </div>
     </div>
   </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Menu Navigasi Mobile" hidden>
+    <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+    <div class="mobile-nav-content">
+      <div class="mobile-nav-header">
+        <div class="brand-link">
+          <span class="brand-monogram">LR</span>
+          <div class="brand-text">
+            <span class="brand-name">LAST RIDE</span>
+            <span class="brand-tag">HAUTE MORTUAIRE</span>
+          </div>
+        </div>
+        <button id="closeMobileNavBtn" class="mobile-nav-close" type="button" aria-label="Tutup menu navigasi">&times;</button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="#hero" class="mobile-nav-link"><span>🏠</span> Beranda</a></li>
+        <li><a href="#showcase" class="mobile-nav-link"><span>✨</span> Paket Barbie Peti Gacor</a></li>
+        <li><a href="#catalog" class="mobile-nav-link"><span>⚰️</span> Koleksi 9 Peti</a></li>
+        <li><a href="#soundboard" class="mobile-nav-link"><span>🔊</span> Soundboard & Disko</a></li>
+        <li><a href="#epitaphs" class="mobile-nav-link"><span>🪦</span> Generator Batu Nisan</a></li>
+        <li><a href="#financing" class="mobile-nav-link"><span>💰</span> Simulasi Cicilan</a></li>
+        <li><a href="#testdrive" class="mobile-nav-link"><span>🛌</span> Jadwal Tes Rebahan</a></li>
+      </ul>
+      <div class="mobile-nav-footer">
+        <a href="#testdrive" class="btn btn-primary btn-block mobile-cta-btn">Booking Tes Rebahan Gratis</a>
+      </div>
+    </div>
+  </div>
 
   <main id="mainContent">
     <!-- Hero Section -->
@@ -395,7 +434,7 @@
               <div class="range-markers">
                 <span>12 bln</span>
                 <span>24 bln</span>
-                <span>36 bln (Standar Peti Gacor)</span>
+                <span>36 bln <span class="marker-note">(Standar Peti Gacor)</span></span>
                 <span>48 bln</span>
                 <span>60 bln</span>
               </div>
